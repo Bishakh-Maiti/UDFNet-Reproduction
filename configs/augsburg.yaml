@@ -1,0 +1,61 @@
+# UDFNet reproduction -- Augsburg (HSI + SAR), headline protocol.
+# Provenance: docs/PHASE1_AUDIT.md (P = paper, C = released code, I = documented inference).
+
+experiment:
+  name: augsburg
+  protocol: fixed_split
+  output_root: experiments
+  seeds: [430, 431, 432, 433, 434, 435, 436, 437, 438, 439]
+
+dataset:
+  name: augsburg
+  hsi_bands: 180                   # P / C (main_test.py)
+  radar_bands: 4                   # C (main_test.py)
+  radar_name: SAR
+  num_classes: 7                   # P
+  class_names: [Forest, Residential Area, Industrial Area, Low Plants, Allotment, Commercial Area, Water]
+  height: 332
+  width: 485
+  patch_size: 11
+  expected_train_counts: [146, 264, 21, 248, 52, 7, 23]                    # P Table 2
+  expected_test_counts: [13361, 30065, 3830, 26609, 523, 1638, 1507]       # P Table 2
+  normalization: global_minmax
+  val_ratio: 0.2
+  val_random_state: 128
+  augmentation: {copies: 3, noise_std: 0.02}
+  paths:
+    # File locations (null here) are set per machine in configs/local_paths.yaml (git-ignored);
+    # see configs/local_paths.example.yaml.
+    hsi: null                      # data_HS_LR.mat
+    hsi_key: data_HS_LR
+    radar: null                    # data_SAR_HR.mat
+    radar_key: data_SAR_HR
+    train_labels: null             # TrainImage.mat
+    train_labels_key: TrainImage
+    test_labels: null              # TestImage.mat
+    test_labels_key: TestImage
+    # data_DSM.mat is intentionally not used (paper: HSI + SAR)
+
+model:
+  hidden_size: 128
+  num_parallel: 2
+  num_reslayer: 2
+  bn_threshold: 0.02
+
+train:
+  batch_size: 64
+  optimizer: adam
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  max_epochs: 500
+  grad_accum_steps: 3
+  lr_scheduler: {type: reduce_on_plateau, mode: max, patience: 50, factor: 0.3}
+  early_stop_patience: 20
+  rank_loss_weight: 1.0
+  l1_sparsity: {enabled: false, weight: 0.05}
+  device: cuda
+  deterministic: true
+  num_workers: 0
+
+eval:
+  batch_size: 200

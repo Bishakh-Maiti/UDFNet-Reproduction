@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Machine-specific dataset locations (template: configs/local_paths.example.yaml)
+configs/local_paths.yaml
+
+# Data and derived caches (never committed)
+data_cache/
+*.mat
+*.npz
+
+# Experiment outputs (checkpoints, logs, predictions)
+experiments/
+checkpoints/
+logs/
+*.pt
+
+# Copyrighted paper PDF
+docs/*.pdf

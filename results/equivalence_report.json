@@ -1,0 +1,266 @@
+{
+  "trento": {
+    "model": {
+      "dataset": "trento",
+      "param_names_shapes_equal": true,
+      "buffer_names_shapes_equal": true,
+      "eval_max_abs_diff": 0.0,
+      "train_out_max_abs_diff": 0.0,
+      "grad_max_abs_diff": 0.0,
+      "alpha_grad_is_none": true,
+      "running_stats_max_abs_diff": 0.0
+    },
+    "losses": [
+      {
+        "batch": 0,
+        "loss_orig": NaN,
+        "loss_ours": NaN,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 1,
+        "loss_orig": 5.34717321395874,
+        "loss_ours": 5.34717321395874,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 2,
+        "loss_orig": 5.352410316467285,
+        "loss_ours": 5.352410316467285,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 3,
+        "loss_orig": 5.384047508239746,
+        "loss_ours": 5.384047508239746,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 4,
+        "loss_orig": 5.428831577301025,
+        "loss_ours": 5.428831577301025,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 5,
+        "loss_orig": 5.391907691955566,
+        "loss_ours": 5.391907691955566,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 6,
+        "loss_orig": 5.3564348220825195,
+        "loss_ours": 5.3564348220825195,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 7,
+        "loss_orig": 5.34717321395874,
+        "loss_ours": 5.34717321395874,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      }
+    ],
+    "macs_orig": 125679090.0,
+    "macs_ours": 125679090.0
+  },
+  "augsburg": {
+    "model": {
+      "dataset": "augsburg",
+      "param_names_shapes_equal": true,
+      "buffer_names_shapes_equal": true,
+      "eval_max_abs_diff": 0.0,
+      "train_out_max_abs_diff": 0.0,
+      "grad_max_abs_diff": 0.0,
+      "alpha_grad_is_none": true,
+      "running_stats_max_abs_diff": 0.0
+    },
+    "losses": [
+      {
+        "batch": 0,
+        "loss_orig": NaN,
+        "loss_ours": NaN,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 1,
+        "loss_orig": 5.7795000076293945,
+        "loss_ours": 5.7795000076293945,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 2,
+        "loss_orig": 5.7824883460998535,
+        "loss_ours": 5.7824883460998535,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 3,
+        "loss_orig": 5.8003034591674805,
+        "loss_ours": 5.8003034591674805,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 4,
+        "loss_orig": 5.811152458190918,
+        "loss_ours": 5.811152458190918,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 5,
+        "loss_orig": 5.840815544128418,
+        "loss_ours": 5.840815544128418,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 6,
+        "loss_orig": 5.852926254272461,
+        "loss_ours": 5.852926254272461,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 7,
+        "loss_orig": 5.7795000076293945,
+        "loss_ours": 5.7795000076293945,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      }
+    ],
+    "macs_orig": 127537906.0,
+    "macs_ours": 127537906.0
+  },
+  "berlin": {
+    "model": {
+      "dataset": "berlin",
+      "param_names_shapes_equal": true,
+      "buffer_names_shapes_equal": true,
+      "eval_max_abs_diff": 0.0,
+      "train_out_max_abs_diff": 0.0,
+      "grad_max_abs_diff": 0.0,
+      "alpha_grad_is_none": true,
+      "running_stats_max_abs_diff": 0.0
+    },
+    "losses": [
+      {
+        "batch": 0,
+        "loss_orig": NaN,
+        "loss_ours": NaN,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 1,
+        "loss_orig": 6.215693473815918,
+        "loss_ours": 6.215693473815918,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 2,
+        "loss_orig": 6.150358200073242,
+        "loss_ours": 6.150358200073242,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 3,
+        "loss_orig": 6.2657999992370605,
+        "loss_ours": 6.2657999992370605,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 4,
+        "loss_orig": 6.306740760803223,
+        "loss_ours": 6.306740760803223,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 5,
+        "loss_orig": 6.1813578605651855,
+        "loss_ours": 6.1813578605651855,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 6,
+        "loss_orig": 6.236069679260254,
+        "loss_ours": 6.236069679260254,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      },
+      {
+        "batch": 7,
+        "loss_orig": 6.215693473815918,
+        "loss_ours": 6.215693473815918,
+        "loss_diff": 0.0,
+        "grad_max_abs_diff": 0.0,
+        "grads_finite": true,
+        "history_diff": 0.0
+      }
+    ],
+    "macs_orig": 128529394.0,
+    "macs_ours": 128529394.0
+  }
+}

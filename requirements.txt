@@ -1,0 +1,11 @@
+# Tested with Python 3.12.13, torch 2.14.1+cu130 (RTX 4060).
+# The authors used Python 3.8 / torch 2.0.0 (paper) or torch 2.1.0+cu118 (released requirements.txt);
+# bit-identical results across these versions are not expected.
+torch>=2.0
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+h5py>=3.10
+pyyaml>=6.0
+tqdm>=4.60
+pytest>=7.0

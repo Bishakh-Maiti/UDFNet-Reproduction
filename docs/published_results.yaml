@@ -1,0 +1,33 @@
+# Published UDFNet results -- the ONLY reproduction targets (audit Sec. H.4).
+# Source: Wang et al., Information Fusion 123 (2025) 103249.
+#   Tables 5 (Berlin), 6 (Augsburg), 8 (Trento): UDFNet (Ours) column, mean +- std over 10 runs.
+#   Table 9: model complexity.
+# Per-class values are reported without std in the paper. Kappa is reported x100.
+# Text values and Tables 13-14 are NOT targets; see docs/PAPER_INCONSISTENCIES.md.
+
+trento:
+  source: Table 8
+  per_class: [99.73, 99.02, 99.53, 100.00, 99.95, 99.18]
+  OA: {mean: 99.76, std: 0.09}
+  AA: {mean: 99.58, std: 0.15}
+  Kappa: {mean: 99.69, std: 0.11}
+  params_M: 0.93
+  flops_M: 126.28
+
+augsburg:
+  source: Table 6
+  per_class: [98.18, 97.55, 81.11, 98.22, 95.17, 15.38, 57.48]
+  OA: {mean: 94.56, std: 0.41}
+  AA: {mean: 77.57, std: 0.59}
+  Kappa: {mean: 92.19, std: 0.47}
+  params_M: 0.95
+  flops_M: 128.14
+
+berlin:
+  source: Table 5
+  per_class: [93.12, 83.67, 91.43, 92.41, 97.54, 89.48, 71.31, 92.73]
+  OA: {mean: 86.38, std: 0.69}
+  AA: {mean: 88.89, std: 0.45}
+  Kappa: {mean: 80.07, std: 0.85}
+  params_M: 0.96
+  flops_M: 129.14

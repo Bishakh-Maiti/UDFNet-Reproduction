@@ -1,0 +1,60 @@
+# UDFNet reproduction -- Berlin (HSI + SAR), headline protocol.
+# Provenance: docs/PHASE1_AUDIT.md (P = paper, C = released code, I = documented inference).
+
+experiment:
+  name: berlin
+  protocol: fixed_split
+  output_root: experiments
+  seeds: [430, 431, 432, 433, 434, 435, 436, 437, 438, 439]
+
+dataset:
+  name: berlin
+  hsi_bands: 244                   # P / C (main_test.py)
+  radar_bands: 4                   # C (main_test.py)
+  radar_name: SAR
+  num_classes: 8                   # P
+  class_names: [Forest, Residential Area, Industrial Area, Low Plants, Soil, Allotment, Commercial Area, Water]
+  height: 1723
+  width: 476
+  patch_size: 11
+  expected_train_counts: [443, 423, 499, 376, 331, 280, 298, 170]                       # P Table 1
+  expected_test_counts: [54511, 268219, 19067, 58906, 17095, 13025, 24526, 6502]        # P Table 1
+  normalization: global_minmax
+  val_ratio: 0.2
+  val_random_state: 128
+  augmentation: {copies: 3, noise_std: 0.02}
+  paths:
+    # File locations (null here) are set per machine in configs/local_paths.yaml (git-ignored);
+    # see configs/local_paths.example.yaml.
+    hsi: null                      # data_HS_LR.mat
+    hsi_key: data_HS_LR
+    radar: null                    # data_SAR_HR.mat
+    radar_key: data_SAR_HR
+    train_labels: null             # TrainImage.mat
+    train_labels_key: TrainImage
+    test_labels: null              # TestImage.mat
+    test_labels_key: TestImage
+
+model:
+  hidden_size: 128
+  num_parallel: 2
+  num_reslayer: 2
+  bn_threshold: 0.02
+
+train:
+  batch_size: 64
+  optimizer: adam
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  max_epochs: 500
+  grad_accum_steps: 3
+  lr_scheduler: {type: reduce_on_plateau, mode: max, patience: 50, factor: 0.3}
+  early_stop_patience: 20
+  rank_loss_weight: 1.0
+  l1_sparsity: {enabled: false, weight: 0.05}
+  device: cuda
+  deterministic: true
+  num_workers: 0
+
+eval:
+  batch_size: 200

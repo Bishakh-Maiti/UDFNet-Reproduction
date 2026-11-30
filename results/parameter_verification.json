@@ -1,0 +1,143 @@
+[
+  {
+    "dataset": "trento",
+    "dims": [
+      63,
+      1,
+      6
+    ],
+    "counts": {
+      "total": 931514,
+      "trainable": 931514,
+      "buffers": 4383,
+      "num_tensors": 78,
+      "unique_tensors": 78
+    },
+    "breakdown": {
+      "alpha": 2,
+      "conv_00": 8320,
+      "conv_11": 384,
+      "conv1": 147456,
+      "bn1": 512,
+      "layer": 55057,
+      "classifier": 33670,
+      "Attention": 41344,
+      "SCConv": 624128,
+      "ccnet": 20641,
+      "layer.0": 54272,
+      "layer.1": 785
+    },
+    "expected_breakdown": {
+      "conv_00": 8320,
+      "conv_11": 384,
+      "conv1": 147456,
+      "bn1": 512,
+      "layer": 55057,
+      "classifier": 33670,
+      "Attention": 41344,
+      "SCConv": 624128,
+      "alpha": 2,
+      "ccnet": 20641,
+      "total": 931514
+    },
+    "paper_params_M": 0.93,
+    "macs_M": 125.67909,
+    "paper_flops_M": 126.28,
+    "patch_size": 11,
+    "problems": []
+  },
+  {
+    "dataset": "augsburg",
+    "dims": [
+      180,
+      4,
+      7
+    ],
+    "counts": {
+      "total": 947003,
+      "trainable": 947003,
+      "buffers": 4383,
+      "num_tensors": 78,
+      "unique_tensors": 78
+    },
+    "breakdown": {
+      "alpha": 2,
+      "conv_00": 23296,
+      "conv_11": 768,
+      "conv1": 147456,
+      "bn1": 512,
+      "layer": 55057,
+      "classifier": 33799,
+      "Attention": 41344,
+      "SCConv": 624128,
+      "ccnet": 20641,
+      "layer.0": 54272,
+      "layer.1": 785
+    },
+    "expected_breakdown": {
+      "conv_00": 23296,
+      "conv_11": 768,
+      "conv1": 147456,
+      "bn1": 512,
+      "layer": 55057,
+      "classifier": 33799,
+      "Attention": 41344,
+      "SCConv": 624128,
+      "alpha": 2,
+      "ccnet": 20641,
+      "total": 947003
+    },
+    "paper_params_M": 0.95,
+    "macs_M": 127.537906,
+    "paper_flops_M": 128.14,
+    "patch_size": 11,
+    "problems": []
+  },
+  {
+    "dataset": "berlin",
+    "dims": [
+      244,
+      4,
+      8
+    ],
+    "counts": {
+      "total": 955324,
+      "trainable": 955324,
+      "buffers": 4383,
+      "num_tensors": 78,
+      "unique_tensors": 78
+    },
+    "breakdown": {
+      "alpha": 2,
+      "conv_00": 31488,
+      "conv_11": 768,
+      "conv1": 147456,
+      "bn1": 512,
+      "layer": 55057,
+      "classifier": 33928,
+      "Attention": 41344,
+      "SCConv": 624128,
+      "ccnet": 20641,
+      "layer.0": 54272,
+      "layer.1": 785
+    },
+    "expected_breakdown": {
+      "conv_00": 31488,
+      "conv_11": 768,
+      "conv1": 147456,
+      "bn1": 512,
+      "layer": 55057,
+      "classifier": 33928,
+      "Attention": 41344,
+      "SCConv": 624128,
+      "alpha": 2,
+      "ccnet": 20641,
+      "total": 955324
+    },
+    "paper_params_M": 0.96,
+    "macs_M": 128.529394,
+    "paper_flops_M": 129.14,
+    "patch_size": 11,
+    "problems": []
+  }
+]

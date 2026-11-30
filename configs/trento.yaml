@@ -1,0 +1,63 @@
+# UDFNet reproduction -- Trento (HSI + LiDAR), headline protocol.
+# Provenance of every value: docs/PHASE1_AUDIT.md (P = paper, C = released code, I = documented inference).
+
+experiment:
+  name: trento
+  protocol: fixed_split            # headline protocol (paper Table 4 split, test pixels only)
+  output_root: experiments
+  seeds: [430, 431, 432, 433, 434, 435, 436, 437, 438, 439]   # P: seed 430; I: 10 runs -> 430..439
+
+dataset:
+  name: trento
+  hsi_bands: 63                    # P/C
+  radar_bands: 1                   # C (LiDAR, 1 channel; confirmed by parameter count)
+  radar_name: LiDAR
+  num_classes: 6                   # P
+  class_names: [Apple Trees, Buildings, Ground, Wood, Vineyard, Roads]
+  height: 166
+  width: 600
+  patch_size: 11                   # C default; confirmed for the paper by Table 9 FLOPs
+  expected_train_counts: [129, 125, 105, 154, 184, 122]          # P Table 4
+  expected_test_counts: [3905, 2778, 374, 8969, 10317, 3052]     # P Table 4
+  normalization: global_minmax     # C (data_loader.minmax_normalize), per modality, whole image
+  val_ratio: 0.2                   # P/C
+  val_random_state: 128            # C
+  augmentation: {copies: 3, noise_std: 0.02}   # C (data_aug_single_batch)
+  paths:
+    # File locations (null here) are set per machine in configs/local_paths.yaml (git-ignored);
+    # see configs/local_paths.example.yaml.
+    # Full-image Trento scene
+    hsi: null                      # Italy_hsi.mat
+    hsi_key: data
+    radar: null                    # Italy_lidar.mat
+    radar_key: data
+    radar_channel: 0               # verified against MFT LiDAR patches (audit H.1)
+    labels: null                   # allgrd.mat
+    labels_key: mask_test
+    # MFT patch files that define the fixed train/test split (used only to recover pixel coordinates)
+    mft_dir: null                  # folder with HSI_Tr/HSI_Te/LIDAR_Tr/LIDAR_Te/TrLabel/TeLabel.mat
+    split_cache: data_cache/trento_split.npz
+
+model:
+  hidden_size: 128                 # C
+  num_parallel: 2                  # C
+  num_reslayer: 2                  # P (n = 2) / C
+  bn_threshold: 0.02               # C
+
+train:
+  batch_size: 64                   # P/C
+  optimizer: adam                  # P/C
+  lr: 1.0e-4                       # P/C
+  weight_decay: 1.0e-5             # P/C
+  max_epochs: 500                  # P
+  grad_accum_steps: 3              # C
+  lr_scheduler: {type: reduce_on_plateau, mode: max, patience: 50, factor: 0.3}   # C (inert, audit H.6)
+  early_stop_patience: 20          # C
+  rank_loss_weight: 1.0            # C (lamb); paper gamma unspecified
+  l1_sparsity: {enabled: false, weight: 0.05}    # P states 0.05; C omits -> OFF (user decision)
+  device: cuda
+  deterministic: true
+  num_workers: 0
+
+eval:
+  batch_size: 200                  # C (mainqmf)

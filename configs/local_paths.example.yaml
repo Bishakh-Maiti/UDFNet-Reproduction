@@ -1,0 +1,24 @@
+# Machine-specific dataset file locations -- EXAMPLE (tracked).
+#
+# Copy to configs/local_paths.yaml (git-ignored) and replace the placeholders, or point the
+# UDFNET_LOCAL_PATHS environment variable at a file with this structure.
+# Sections are keyed by `dataset.name`; only keys declared under `dataset.paths` in the tracked configs are accepted.
+# Forward slashes work on Windows.
+
+trento:
+  hsi: /path/to/Trento/Italy_hsi.mat            # 166 x 600 x 63
+  radar: /path/to/Trento/Italy_lidar.mat        # 166 x 600 x 2 (channel 0 is used)
+  labels: /path/to/Trento/allgrd.mat            # all 30,214 labelled pixels
+  mft_dir: /path/to/MFT/Trento                  # HSI_Tr/HSI_Te/LIDAR_Tr/LIDAR_Te/TrLabel/TeLabel.mat
+
+augsburg:
+  hsi: /path/to/augsburg/data_HS_LR.mat         # 332 x 485 x 180
+  radar: /path/to/augsburg/data_SAR_HR.mat      # 332 x 485 x 4
+  train_labels: /path/to/augsburg/TrainImage.mat
+  test_labels: /path/to/augsburg/TestImage.mat
+
+berlin:
+  hsi: /path/to/berlin/data_HS_LR.mat           # 1723 x 476 x 244
+  radar: /path/to/berlin/data_SAR_HR.mat        # 1723 x 476 x 4
+  train_labels: /path/to/berlin/TrainImage.mat
+  test_labels: /path/to/berlin/TestImage.mat

@@ -1,0 +1,7 @@
+# Trento DIAGNOSTIC: the intended released-code protocol (audit Sec. H.2).
+# Differs from configs/trento.yaml ONLY in the split/evaluation protocol. Never a headline result.
+base: trento.yaml
+
+experiment:
+  name: trento
+  protocol: released_code_intended
