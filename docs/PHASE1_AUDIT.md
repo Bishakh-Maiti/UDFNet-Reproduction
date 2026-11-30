@@ -270,7 +270,7 @@ UDFNet-Original/
 
 | | Trento | Augsburg | Berlin |
 |---|---|---|---|
-| Source | Full image: `Desktop/UDFNet-data/Trento/` (`Italy_hsi.mat` 166×600×63, `Italy_lidar.mat` 166×600×**2**, `allgrd.mat` with 30,214 labels). Fixed split: `Downloads/udfnet/udfnet/data/Trento/` (MFT `TrLabel` 819, `TeLabel` 29,395, `HSI_Tr`/`LIDAR_Tr` 11×11 patches, **no coordinates**) | `Downloads/udfnet/udfnet/data/augsburg/` (`data_HS_LR` 332×485×180 uint16, `data_SAR_HR` ×4 float64, `TrainImage` 761, `TestImage` 77,533, float32) | `Downloads/udfnet/udfnet/data/berlin/` (`data_HS_LR` 1723×476×244 float64 with min −0.027, `data_SAR_HR` ×4, `TrainImage` 2,820, `TestImage` 461,851) |
+| Source | Full-scene Trento files (`Italy_hsi.mat` 166×600×63, `Italy_lidar.mat` 166×600×**2**, `allgrd.mat` with 30,214 labels). Fixed split: MFT Trento patch files (`TrLabel` 819, `TeLabel` 29,395, `HSI_Tr`/`LIDAR_Tr` 11×11 patches, **no coordinates**) | Augsburg HS-SAR benchmark files (`data_HS_LR` 332×485×180 uint16, `data_SAR_HR` ×4 float64, `TrainImage` 761, `TestImage` 77,533, float32) | Berlin HS-SAR benchmark files (`data_HS_LR` 1723×476×244 float64 with min −0.027, `data_SAR_HR` ×4, `TrainImage` 2,820, `TestImage` 461,851) |
 | Counts vs. paper | Exact match to Table 4 | Exact match to Table 2 | Exact match to Table 1 |
 | `data_DSM` | n/a | Not used (the paper uses HSI+SAR) | n/a |
 | Dataset-specific work | **Already verified (read-only, §H.1):** fixed-split coordinates recovered for all 30,214 pixels, and LiDAR = **channel 0**. Phase 3 re-runs the same procedure inside the codebase as a tested, cached step. | Cast labels to int (`TestImage` is float32) | Lazy patches (test patches alone would be about 54 GB). Inference over 461,851 pixels. |
@@ -358,7 +358,7 @@ UDFNet-Original/
 
 **Cross-checks.**
 - The model needs radar = 1 channel; `conv_11` has 384 parameters, which is part of the 931,514 count.
-- The earlier converted `LiDAR.mat` in the user's other workspace equals ch0 exactly.
+- An independently converted single-channel `LiDAR.mat` (made earlier, outside this repository) equals ch0 exactly.
 
 **Limits of the evidence.**
 - This proves ch0 is the LiDAR used by MFT [26], whose split the paper cites. It cannot prove byte-identity with the authors' Baidu `LiDAR.mat`, which isn't available.
