@@ -33,12 +33,22 @@ three datasets.
 | L1 sparsity term (AsyFFNet, λ = 0.05) | decision | OFF by default. When enabled: AsyFFNet's exact slice selection; placement inferred as "added to the loss before gradient-accumulation scaling". |
 | Ranking-loss weight = 1 | [inference] | Released `lamb = 1`; the paper's γ is unspecified. |
 
-## Training schedule (to be completed in Phase 4)
+## Training and evaluation (Phase 4; `docs/PHASE4A_TRAINING_AUDIT.md`, `docs/PHASE4B_SMOKE_TEST_REPORT.md`)
+
+Verified bit-for-bit against a transcription of the released `train()` loop built from the original functions
+(`tests/test_trainer_equivalence.py`).
 
 | Item | Label | Detail |
 |---|---|---|
-| `max_epochs = 500`, seeds 430–439 | [inference] | Paper: 500 epochs, seed 430, 10 runs (seeds unspecified). |
-| `ReduceLROnPlateau(max, 50, 0.3)` without `verbose` | [preserved]/[impl] | Inert: can never fire before early stopping (patience 20); LR stays 1e-4 (audit H.6). `verbose` no longer exists in torch 2.14. |
+| `max_epochs = 500`, seeds 430–439 | [inference] | Paper: 500 epochs, seed 430, 10 runs (seeds unspecified). Released defaults: 1000 epochs, seed 1. |
+| Training-loop order, gradient accumulation ×3 (global step counter, epoch-start `zero_grad`), early stopping 20, best = first epoch with maximum fused validation accuracy | [preserved] | Equivalent to the released loop, including RNG consumption: `set_seed` → model built on CPU → one sampler draw per epoch. |
+| `ReduceLROnPlateau(max, 50, 0.3)` without `verbose` | [preserved]/[impl] | Inert: it can never fire before early stopping (patience 20), so the LR stays 1e-4 for every run (audit H.6; re-verified in Phase 4B). `verbose` no longer exists in torch 2.14. |
+| No dropout | [preserved] | The released `--dropout` argument and `nn.Dropout` are never applied. |
+| Released lossy resume not reproduced | decision (4A-1) | Interrupted runs restart from scratch; completed runs are skipped. The released resume reset `History` and `global_step`. |
+| Evaluation under `no_grad`, `.to(device)`, `weights_only` checkpoint loading | [impl] | Identical outputs. |
+| Confusion matrix with explicit labels 1..K; an absent class raises | decision (4A-3) | Identical to the released metrics whenever all classes are present, which holds for all fixed test sets. |
+| CCA Q/K/V gradients are zero on the first batch | [preserved] | `gamma` is initialised to 0 (released), so the attention branch only receives gradient after the first optimizer step. |
+| Timings | decision (4A-4) | Informational only; the hardware differs from the paper's. |
 
 ## Data and protocol (Phase 3; spec `docs/PHASE3A_DATASET_SPEC.md`, audit Sec. E, H.1–H.3)
 

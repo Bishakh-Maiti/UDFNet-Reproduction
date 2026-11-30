@@ -57,6 +57,21 @@ def extract_functions(relpath, names, namespace):
     return {n: namespace[n] for n in names}
 
 
+def extract_definitions(relpath, names, namespace):
+    """Like ``extract_functions`` but also accepts top-level ``class`` definitions (e.g. ``main.CustomDataset``).
+    Only the named ``def``/``class`` statements are compiled; nothing else in the file runs."""
+    import ast
+    path = os.path.join(original_repo_path(), relpath)
+    with open(path, "r", encoding="utf-8") as f:
+        tree = ast.parse(f.read(), filename=path)
+    wanted = [n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef)) and n.name in names]
+    missing = set(names) - {n.name for n in wanted}
+    if missing:
+        raise KeyError(f"definitions not found in {relpath}: {sorted(missing)}")
+    exec(compile(ast.Module(body=wanted, type_ignores=[]), path, "exec"), namespace)
+    return {n: namespace[n] for n in names}
+
+
 def extract_function_occurrence(relpath, name, occurrence, namespace):
     """Compile the ``occurrence``-th (0-based) top-level ``def name`` of an original file into ``namespace`` and
     return it. Needed for ``data_loader.py``, which defines ``splitTrainTestSet`` twice (lines 49 and 236); the
