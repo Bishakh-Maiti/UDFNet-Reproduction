@@ -13,7 +13,7 @@ The original repository (`../UDFNet-Original`, read-only) is used only for read-
 |---|---|---|
 | 1 | Audit and specification (`docs/PHASE1_AUDIT.md`) | approved |
 | 2 | Architecture, parameter-count and equivalence verification | **done** |
-| 3 | Dataset pipelines (fixed splits, Trento split recovery, validation checks) | pending |
+| 3 | Dataset pipelines (fixed splits, Trento split recovery, validation checks; `docs/PHASE3A_DATASET_SPEC.md`) | **implemented** (3B; under review) |
 | 4 | Training and evaluation pipeline | pending |
 | 5 | Benchmark reproduction (10 seeds × 3 datasets) | pending |
 
@@ -33,6 +33,7 @@ variable can point to a different file. `--set dataset.paths.<key>=<path>` overr
 ```
 python scripts/verify_parameters.py          # exact counts: 931,514 / 947,003 / 955,324
 python scripts/verify_against_original.py    # bit-identical to the original Netqmf (needs CUDA)
+python scripts/inspect_datasets.py           # dataset shapes, counts, leakage and determinism checks
 python -m pytest tests -q
 ```
 
@@ -48,6 +49,8 @@ python -m pytest tests -q
 ```
 configs/    per-dataset YAML (+ trento_repo_protocol.yaml diagnostic)
 models/     fep.py · criss_cross_attention.py · calibration.py · classification_head.py · fusion.py · udfnet.py
+datasets/   preprocessing · augmentation (lazy, exact) · base (patch datasets) · trento/augsburg/berlin loaders ·
+            trento_split (MFT coordinate recovery) · repo_protocol (Trento diagnostic) · validation · dataset_registry
 training/   losses.py (CE×3 + ranking loss + optional AsyFFNet L1)
 utils/      config · parameter_count · original_repo (read-only loader) · equivalence
 scripts/    verify_parameters.py · verify_against_original.py

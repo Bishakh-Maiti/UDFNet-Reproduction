@@ -22,7 +22,7 @@ dataset:
   normalization: global_minmax     # C (data_loader.minmax_normalize), per modality, whole image
   val_ratio: 0.2                   # P/C
   val_random_state: 128            # C
-  augmentation: {copies: 3, noise_std: 0.02}   # C (data_aug_single_batch)
+  augmentation: {copies: 3, noise_std: 0.02, aug_seed: 430}   # C (data_aug_single_batch); aug_seed: Phase 3A Decision B
   paths:
     # File locations (null here) are set per machine in configs/local_paths.yaml (git-ignored);
     # see configs/local_paths.example.yaml.

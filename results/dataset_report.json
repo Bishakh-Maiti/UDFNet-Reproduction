@@ -1,0 +1,1269 @@
+{
+  "all_checks_passed": true,
+  "clean_fixed_split_protocol": {
+    "augsburg": {
+      "augmentation": {
+        "applied_to": "train and validation subsets separately; test never",
+        "aug_seed": 430,
+        "copies": 3,
+        "noise_std": 0.02,
+        "streams": {
+          "aug_seed_train": 430,
+          "aug_seed_val": [
+            430,
+            1
+          ]
+        },
+        "variants": [
+          "original",
+          "flip(axis=1) of patch + N(0, 0.02)",
+          "rot90(k), k=randint(4)"
+        ]
+      },
+      "class_counts_samples": {
+        "test": [
+          13361,
+          30065,
+          3830,
+          26609,
+          523,
+          1638,
+          1507
+        ],
+        "train": [
+          351,
+          633,
+          51,
+          594,
+          123,
+          18,
+          54
+        ],
+        "val": [
+          87,
+          159,
+          12,
+          150,
+          33,
+          3,
+          15
+        ]
+      },
+      "class_names": [
+        "Forest",
+        "Residential Area",
+        "Industrial Area",
+        "Low Plants",
+        "Allotment",
+        "Commercial Area",
+        "Water"
+      ],
+      "cubes_finite": true,
+      "dataset": "augsburg",
+      "determinism": {
+        "rebuild_identical": true,
+        "sha256_fingerprint": "084e80c872a32ab527c6c64e7fdba975d8a8988b807abe2f31dfcdf83932d7ac"
+      },
+      "distinct_source_pixels": {
+        "test": 77533,
+        "train": 608,
+        "val": 153
+      },
+      "item_spec": {
+        "HSI": {
+          "dtype": "torch.float32",
+          "shape": [
+            180,
+            11,
+            11
+          ]
+        },
+        "SAR": {
+          "dtype": "torch.float32",
+          "shape": [
+            4,
+            11,
+            11
+          ]
+        },
+        "indexes": {
+          "dtype": "torch.int64",
+          "shape": []
+        },
+        "labels": {
+          "dtype": "torch.int64",
+          "shape": []
+        }
+      },
+      "label_range": {
+        "test": [
+          1,
+          7
+        ],
+        "train": [
+          1,
+          7
+        ],
+        "val": [
+          1,
+          7
+        ]
+      },
+      "mask_sha256": {
+        "test": "726e16dfe0925c2abe1b93e4540ed2887f6cdee24352f9966a837d9f9cea7e34",
+        "train": "3bb6185c019c480b7db917cefa5b4d5c4486d8fe1c18dacda53cc9ce8e19ad1d"
+      },
+      "normalized_dtypes": {
+        "hsi": "float64",
+        "radar": "float64"
+      },
+      "num_classes": 7,
+      "overlap_source_pixels": {
+        "train_test": 0,
+        "train_val": 0,
+        "val_test": 0
+      },
+      "padded_cube_shapes_hwc_float32": {
+        "hsi": [
+          342,
+          495,
+          180
+        ],
+        "radar": [
+          342,
+          495,
+          4
+        ]
+      },
+      "patch_shapes_chw": {
+        "hsi": [
+          180,
+          11,
+          11
+        ],
+        "radar": [
+          4,
+          11,
+          11
+        ]
+      },
+      "patch_size": 11,
+      "preprocessing": {
+        "fixed_test_pixels_inside_fixed_training_windows": {
+          "count": 10896,
+          "description": "number of FIXED-split (paper table) test pixels lying inside the 11x11 patch window of at least one FIXED-split training pixel (training + validation subsets together); computed from the fixed masks for every protocol",
+          "of": 77533,
+          "percent": 14.053370822746443
+        },
+        "hsi": {
+          "argmax": {
+            "channel": 80,
+            "col": 278,
+            "pixel_set": "unlabelled",
+            "row": 51
+          },
+          "argmin": {
+            "channel": 129,
+            "col": 348,
+            "pixel_set": "test",
+            "row": 42
+          },
+          "max": 14998.0,
+          "min": 25.0,
+          "normalized_dtype": "float64",
+          "source_dtype": "uint16"
+        },
+        "normalization": "global_minmax_full_image",
+        "radar": {
+          "argmax": {
+            "channel": 1,
+            "col": 234,
+            "pixel_set": "test",
+            "row": 251
+          },
+          "argmin": {
+            "channel": 1,
+            "col": 235,
+            "pixel_set": "unlabelled",
+            "row": 251
+          },
+          "max": 1726.3324597083208,
+          "min": -103.95835416023084,
+          "normalized_dtype": "float64",
+          "source_dtype": "float64"
+        },
+        "uses_test_covariates": true,
+        "uses_test_labels": false
+      },
+      "protocol": "fixed_split",
+      "raw_dtypes": {
+        "hsi": "uint16",
+        "radar": "float64"
+      },
+      "raw_shapes": {
+        "hsi": [
+          332,
+          485,
+          180
+        ],
+        "radar": [
+          332,
+          485,
+          4
+        ]
+      },
+      "sample_counts": {
+        "test": 77533,
+        "train": 1824,
+        "val": 459
+      },
+      "split_source": "TrainImage/TestImage (fixed benchmark split)",
+      "validation_split": {
+        "level": "pixel, before augmentation",
+        "random_state": 128,
+        "ratio": 0.2
+      }
+    },
+    "berlin": {
+      "augmentation": {
+        "applied_to": "train and validation subsets separately; test never",
+        "aug_seed": 430,
+        "copies": 3,
+        "noise_std": 0.02,
+        "streams": {
+          "aug_seed_train": 430,
+          "aug_seed_val": [
+            430,
+            1
+          ]
+        },
+        "variants": [
+          "original",
+          "flip(axis=1) of patch + N(0, 0.02)",
+          "rot90(k), k=randint(4)"
+        ]
+      },
+      "class_counts_samples": {
+        "test": [
+          54511,
+          268219,
+          19067,
+          58906,
+          17095,
+          13025,
+          24526,
+          6502
+        ],
+        "train": [
+          1065,
+          1014,
+          1197,
+          903,
+          795,
+          672,
+          714,
+          408
+        ],
+        "val": [
+          264,
+          255,
+          300,
+          225,
+          198,
+          168,
+          180,
+          102
+        ]
+      },
+      "class_names": [
+        "Forest",
+        "Residential Area",
+        "Industrial Area",
+        "Low Plants",
+        "Soil",
+        "Allotment",
+        "Commercial Area",
+        "Water"
+      ],
+      "cubes_finite": true,
+      "dataset": "berlin",
+      "determinism": {
+        "rebuild_identical": true,
+        "sha256_fingerprint": "91ad1d1a9f95616aa883561a207fb981b2643d110489e9b950b08068a70bb4fd"
+      },
+      "distinct_source_pixels": {
+        "test": 461851,
+        "train": 2256,
+        "val": 564
+      },
+      "item_spec": {
+        "HSI": {
+          "dtype": "torch.float32",
+          "shape": [
+            244,
+            11,
+            11
+          ]
+        },
+        "SAR": {
+          "dtype": "torch.float32",
+          "shape": [
+            4,
+            11,
+            11
+          ]
+        },
+        "indexes": {
+          "dtype": "torch.int64",
+          "shape": []
+        },
+        "labels": {
+          "dtype": "torch.int64",
+          "shape": []
+        }
+      },
+      "label_range": {
+        "test": [
+          1,
+          8
+        ],
+        "train": [
+          1,
+          8
+        ],
+        "val": [
+          1,
+          8
+        ]
+      },
+      "mask_sha256": {
+        "test": "e5a3d99c8ed481a22dd3934aed68607d0fac66e33ae7b9417b70e8e4f92ea104",
+        "train": "d51f7194d3be2ba8f24921ba1131eb9f71a13e94504b4d63658bf5c7de149e61"
+      },
+      "normalized_dtypes": {
+        "hsi": "float64",
+        "radar": "float64"
+      },
+      "num_classes": 8,
+      "overlap_source_pixels": {
+        "train_test": 0,
+        "train_val": 0,
+        "val_test": 0
+      },
+      "padded_cube_shapes_hwc_float32": {
+        "hsi": [
+          1733,
+          486,
+          244
+        ],
+        "radar": [
+          1733,
+          486,
+          4
+        ]
+      },
+      "patch_shapes_chw": {
+        "hsi": [
+          244,
+          11,
+          11
+        ],
+        "radar": [
+          4,
+          11,
+          11
+        ]
+      },
+      "patch_size": 11,
+      "preprocessing": {
+        "fixed_test_pixels_inside_fixed_training_windows": {
+          "count": 10697,
+          "description": "number of FIXED-split (paper table) test pixels lying inside the 11x11 patch window of at least one FIXED-split training pixel (training + validation subsets together); computed from the fixed masks for every protocol",
+          "of": 461851,
+          "percent": 2.3161149375014887
+        },
+        "hsi": {
+          "argmax": {
+            "channel": 81,
+            "col": 242,
+            "pixel_set": "test",
+            "row": 1144
+          },
+          "argmin": {
+            "channel": 190,
+            "col": 320,
+            "pixel_set": "unlabelled",
+            "row": 1628
+          },
+          "max": 0.7414000034332275,
+          "min": -0.027400000020861626,
+          "normalized_dtype": "float64",
+          "source_dtype": "float64"
+        },
+        "normalization": "global_minmax_full_image",
+        "radar": {
+          "argmax": {
+            "channel": 1,
+            "col": 75,
+            "pixel_set": "test",
+            "row": 1590
+          },
+          "argmin": {
+            "channel": 2,
+            "col": 71,
+            "pixel_set": "unlabelled",
+            "row": 1645
+          },
+          "max": 5404.48193359375,
+          "min": 9.903468540004014e-06,
+          "normalized_dtype": "float64",
+          "source_dtype": "float64"
+        },
+        "uses_test_covariates": true,
+        "uses_test_labels": false
+      },
+      "protocol": "fixed_split",
+      "raw_dtypes": {
+        "hsi": "float64",
+        "radar": "float64"
+      },
+      "raw_shapes": {
+        "hsi": [
+          1723,
+          476,
+          244
+        ],
+        "radar": [
+          1723,
+          476,
+          4
+        ]
+      },
+      "sample_counts": {
+        "test": 461851,
+        "train": 6768,
+        "val": 1692
+      },
+      "split_source": "TrainImage/TestImage (fixed benchmark split)",
+      "validation_split": {
+        "level": "pixel, before augmentation",
+        "random_state": 128,
+        "ratio": 0.2
+      }
+    },
+    "trento": {
+      "augmentation": {
+        "applied_to": "train and validation subsets separately; test never",
+        "aug_seed": 430,
+        "copies": 3,
+        "noise_std": 0.02,
+        "streams": {
+          "aug_seed_train": 430,
+          "aug_seed_val": [
+            430,
+            1
+          ]
+        },
+        "variants": [
+          "original",
+          "flip(axis=1) of patch + N(0, 0.02)",
+          "rot90(k), k=randint(4)"
+        ]
+      },
+      "class_counts_samples": {
+        "test": [
+          3905,
+          2778,
+          374,
+          8969,
+          10317,
+          3052
+        ],
+        "train": [
+          309,
+          300,
+          252,
+          369,
+          441,
+          294
+        ],
+        "val": [
+          78,
+          75,
+          63,
+          93,
+          111,
+          72
+        ]
+      },
+      "class_names": [
+        "Apple Trees",
+        "Buildings",
+        "Ground",
+        "Wood",
+        "Vineyard",
+        "Roads"
+      ],
+      "cubes_finite": true,
+      "dataset": "trento",
+      "determinism": {
+        "rebuild_identical": true,
+        "sha256_fingerprint": "69a1f081a3197400b9942472ba6111a987c44adac12793c1280fef0f4ecd7c10"
+      },
+      "distinct_source_pixels": {
+        "test": 29395,
+        "train": 655,
+        "val": 164
+      },
+      "item_spec": {
+        "HSI": {
+          "dtype": "torch.float32",
+          "shape": [
+            63,
+            11,
+            11
+          ]
+        },
+        "SAR": {
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            11,
+            11
+          ]
+        },
+        "indexes": {
+          "dtype": "torch.int64",
+          "shape": []
+        },
+        "labels": {
+          "dtype": "torch.int64",
+          "shape": []
+        }
+      },
+      "label_range": {
+        "test": [
+          1,
+          6
+        ],
+        "train": [
+          1,
+          6
+        ],
+        "val": [
+          1,
+          6
+        ]
+      },
+      "mask_sha256": {
+        "test": "9f20d9df551c07019ddde1bd7459f0f875efca0dc5f9a6a0b033a052a65121c8",
+        "train": "04d471797d53ee8ca2639245cbbcc0af598d7681e2ddd41f191ace2bc1a051cf"
+      },
+      "normalized_dtypes": {
+        "hsi": "float32",
+        "radar": "float32"
+      },
+      "num_classes": 6,
+      "overlap_source_pixels": {
+        "train_test": 0,
+        "train_val": 0,
+        "val_test": 0
+      },
+      "padded_cube_shapes_hwc_float32": {
+        "hsi": [
+          176,
+          610,
+          63
+        ],
+        "radar": [
+          176,
+          610,
+          1
+        ]
+      },
+      "patch_shapes_chw": {
+        "hsi": [
+          63,
+          11,
+          11
+        ],
+        "radar": [
+          1,
+          11,
+          11
+        ]
+      },
+      "patch_size": 11,
+      "preprocessing": {
+        "fixed_test_pixels_inside_fixed_training_windows": {
+          "count": 3968,
+          "description": "number of FIXED-split (paper table) test pixels lying inside the 11x11 patch window of at least one FIXED-split training pixel (training + validation subsets together); computed from the fixed masks for every protocol",
+          "of": 29395,
+          "percent": 13.498894369790781
+        },
+        "hsi": {
+          "argmax": {
+            "channel": 9,
+            "col": 111,
+            "pixel_set": "unlabelled",
+            "row": 47
+          },
+          "argmin": {
+            "channel": 59,
+            "col": 88,
+            "pixel_set": "test",
+            "row": 1
+          },
+          "max": 6427.0,
+          "min": 6.0,
+          "normalized_dtype": "float32",
+          "source_dtype": "float32"
+        },
+        "normalization": "global_minmax_full_image",
+        "radar": {
+          "argmax": {
+            "channel": 0,
+            "col": 565,
+            "pixel_set": "unlabelled",
+            "row": 155
+          },
+          "argmin": {
+            "channel": 0,
+            "col": 63,
+            "pixel_set": "unlabelled",
+            "row": 0
+          },
+          "max": 20.15228271484375,
+          "min": 0.0,
+          "normalized_dtype": "float32",
+          "source_dtype": "float32"
+        },
+        "uses_test_covariates": true,
+        "uses_test_labels": false
+      },
+      "protocol": "fixed_split",
+      "raw_dtypes": {
+        "hsi": "float32",
+        "radar": "float32"
+      },
+      "raw_shapes": {
+        "hsi": [
+          166,
+          600,
+          63
+        ],
+        "radar": [
+          166,
+          600
+        ]
+      },
+      "sample_counts": {
+        "test": 29395,
+        "train": 1965,
+        "val": 492
+      },
+      "split_provenance": {
+        "match_stats": {
+          "test": {
+            "max_full_patch_abs_err": 2.980132951524439e-08,
+            "n": 29395,
+            "samples_with_tied_centre": 31
+          },
+          "train": {
+            "max_full_patch_abs_err": 2.9796635825363182e-08,
+            "n": 819,
+            "samples_with_tied_centre": 0
+          }
+        },
+        "match_tol": 1e-06,
+        "mft_sha256": {
+          "hsi_test": "a71a410d39a55f16857d551566c5d5a63a11ca666fc6418d017f0503f5238b17",
+          "hsi_train": "96a349848781ff4aab34750333fd3865c95f45b4f0867f7a08fff5ea4935f82c",
+          "lidar_test": "123a7e864787fb7d7218f2ee1e5f94c416a2ec63d717c1e4176c5c3eddf11f00",
+          "lidar_train": "779f508b89827ed14abe21871fbbc0adba69f516888cf50ba544836ea5d4de57",
+          "y_test": "58a726d2ee7b6265bd513e4bd9209f1c80eb4a43b2facc4aac4a590359c57552",
+          "y_train": "ff339a2e9893d7a37564daeae12fb7b6d8bcbd4095174445b5de78f1cb6a453f"
+        },
+        "mft_size": {
+          "hsi_test": 1792624872,
+          "hsi_train": 49946088,
+          "lidar_test": 28454552,
+          "lidar_train": 792984,
+          "y_test": 235344,
+          "y_train": 6736
+        },
+        "patch_size": 11,
+        "radar_channel": 0,
+        "scene_sha256": {
+          "hsi": "7b965fd405314b5c91451042e547a1923be6f5a38c6da83969032cff79729280",
+          "labels": "7e3fb2a2ea22c2661dfc768db3cb93c9643b324e7e64fadedfa57f5edbf1818f",
+          "radar": "a04dc90368d6a7b4f9d3936024ba9fef4105456c090daa14fff31b8b79e94ab1"
+        },
+        "version": 1
+      },
+      "split_source": "MFT patch files -> recovered coordinates (audit H.1)",
+      "validation_split": {
+        "level": "pixel, before augmentation",
+        "random_state": 128,
+        "ratio": 0.2
+      }
+    }
+  },
+  "generated_by": "scripts/inspect_datasets.py",
+  "parity_and_verification": [
+    {
+      "check": "tests/test_datasets.py::test_chunked_normalisation_bit_identical_to_original",
+      "description": "synthetic float32/float64/uint16 arrays, chunk sizes 1/7/64/10000: chunked normalise+pad == original addZeroPadding(minmax_normalize(a)) for every element, dtype included",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 12,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_datasets.py::test_2d_radar_normalise_then_reshape_matches_original",
+      "description": "synthetic 2-D (LiDAR-like) array: normalise-then-reshape order == original, every element",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 1,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_datasets.py::test_verbatim_ports_match_original",
+      "description": "synthetic inputs: minmax_normalize, addZeroPadding, createPosWithoutZero ports == original",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 1,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_datasets.py::test_split_by_class_counts_is_the_first_original_definition",
+      "description": "synthetic labels: port == FIRST original splitTrainTestSet (data_loader.py line 49), all outputs",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 1,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_datasets.py::test_real_cubes_and_patches_match_original_data_loader",
+      "description": "Trento and Augsburg real data: entire padded HSI and radar cubes == original minmax_normalize + addZeroPadding; ALL labelled-pixel patches (30,214 / 78,294) == original createImgCubeGenerator",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 2,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_datasets.py::test_berlin_cube_values_match_formula",
+      "description": "Berlin real data: 2,000 random pixels x all 244 bands == released formula with global numpy min/max (full-cube original comparison not run: memory)",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 1,
+        "skipped": 0
+      },
+      "scope": "spot",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_datasets.py::test_evaluation_patches_match_original_mainqmf_extraction",
+      "description": "Trento real data: first and last 300 of 30,214 labelled pixels == original main_test.mainqmf extraction (float64 padding, np.where order, FloatTensor transpose)",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 1,
+        "skipped": 0
+      },
+      "scope": "spot",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_augmentation.py::test_A_batching_does_not_change_original_sequence",
+      "description": "synthetic 97 pixels x 3 variants, seeds 430/431/439/[430,1]: original data_aug_single_batch output identical for batch sizes 1/7/50/64/97",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 4,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_augmentation.py::test_B_lazy_equals_materialised_sequential",
+      "description": "synthetic: lazy regeneration == one materialised sequential pass (HSI, radar, labels; dtype/shape/values)",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 4,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_augmentation.py::test_C_lazy_equals_original_data_aug_single_batch",
+      "description": "synthetic: lazy regeneration == ORIGINAL data_aug_single_batch after the same np.random.seed",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 4,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_augmentation.py::test_D_random_access_order",
+      "description": "synthetic: random access order gives identical samples; cached k == regenerated k",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 4,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_augmentation.py::test_D_dataset_item_access_order_independent",
+      "description": "synthetic, through the Dataset class: items independent of access order and == materialised pass",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 1,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_augmentation.py::test_E_released_diagnostic_index_pipeline_equals_original",
+      "description": "synthetic: diagnostic index pipeline == original functions on materialised arrays (train/val/test)",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 1,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_augmentation.py::test_real_patches_lazy_equals_original",
+      "description": "real data, all three datasets, train and validation streams: first 40 pixels (120 samples) of each stream == original data_aug_single_batch with the same seed",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 6,
+        "skipped": 0
+      },
+      "scope": "spot",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_datasets.py::test_clean_split_counts_shapes_and_items",
+      "description": "per-class pixel and sample counts of train/val/test == approved spec; item shapes/dtypes checked on 3 items per set",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 3,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_datasets.py::test_clean_no_pixel_leakage",
+      "description": "all samples: train/val/test source-pixel sets pairwise disjoint; exactly 3 variants per train/val pixel; test one un-augmented sample per pixel",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 3,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_datasets.py::test_clean_split_is_pixel_level_row_major_and_deterministic",
+      "description": "split re-derived independently from the fixed training mask == dataset split (all pixels); stream RNG states re-derived from the seeds (first 50 per stream, spot)",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 3,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_datasets.py::test_full_rebuild_is_identical",
+      "description": "Trento and Augsburg rebuilt from scratch: entire cubes identical; 60 evenly spaced items per set identical",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 2,
+        "skipped": 0
+      },
+      "scope": "spot",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_datasets.py::test_released_diagnostic_matches_original_chain",
+      "description": "Trento diagnostic: sizes, class counts and the ENTIRE index chain == original first splitTrainTestSet + stratified 20 % validation split on the real labels",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 1,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_datasets.py::test_released_diagnostic_augmentation_matches_original",
+      "description": "Trento diagnostic stream: first 40 of 30,214 pixels == original data_aug_single_batch with seed 430",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 1,
+        "skipped": 0
+      },
+      "scope": "spot",
+      "status": "passed"
+    },
+    {
+      "check": "tests/test_datasets.py::test_clean_and_diagnostic_are_separate",
+      "description": "clean and diagnostic bundles are separate objects/streams with their own sizes and protocol tags",
+      "parametrised_cases": {
+        "failed": 0,
+        "passed": 1,
+        "skipped": 0
+      },
+      "scope": "full",
+      "status": "passed"
+    }
+  ],
+  "released_code_diagnostic": {
+    "trento": {
+      "augmentation": {
+        "applied_to": "all labelled pixels before the split (released-code order)",
+        "aug_seed": 430,
+        "copies": 3,
+        "noise_std": 0.02,
+        "streams": {
+          "aug_seed_all_labelled": 430
+        },
+        "variants": [
+          "original",
+          "flip(axis=1) of patch + N(0, 0.02)",
+          "rot90(k), k=randint(4)"
+        ]
+      },
+      "class_counts_samples": {
+        "eval_all_labelled": [
+          4034,
+          2903,
+          479,
+          9123,
+          10501,
+          3174
+        ],
+        "released_test": [
+          11715,
+          8334,
+          1122,
+          26907,
+          30951,
+          9156
+        ],
+        "test_fixed": [
+          3905,
+          2778,
+          374,
+          8969,
+          10317,
+          3052
+        ],
+        "train": [
+          310,
+          300,
+          252,
+          369,
+          441,
+          293
+        ],
+        "val": [
+          77,
+          75,
+          63,
+          93,
+          111,
+          73
+        ]
+      },
+      "class_names": [
+        "Apple Trees",
+        "Buildings",
+        "Ground",
+        "Wood",
+        "Vineyard",
+        "Roads"
+      ],
+      "cubes_finite": true,
+      "dataset": "trento",
+      "determinism": {
+        "rebuild_identical": true,
+        "sha256_fingerprint": "b2fc1899822e5f688b243b0258f5cc796b83d65035909156fd97cab40af7d3f8"
+      },
+      "distinct_source_pixels": {
+        "eval_all_labelled": 30214,
+        "released_test": 30206,
+        "test_fixed": 29395,
+        "train": 1894,
+        "val": 486
+      },
+      "intentional_leakage": {
+        "distinct_source_pixels_in_train_or_val": 2356,
+        "fixed_test_pixels_with_copies_in_train_or_val": 2239,
+        "overlap_source_pixels": {
+          "train_or_val_and_fixed_test": 2239,
+          "train_released_test": 1886,
+          "train_val": 24,
+          "val_released_test": 482
+        },
+        "released_leakage_source_pixels_in_train_or_val_and_released_test": 2348,
+        "statement": "INTENTIONAL: reproduces the released code's augment-then-split protocol, in which augmented copies of the same pixel fall on both sides of the train/test split. Diagnostic only; never a headline result."
+      },
+      "item_spec": {
+        "HSI": {
+          "dtype": "torch.float32",
+          "shape": [
+            63,
+            11,
+            11
+          ]
+        },
+        "SAR": {
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            11,
+            11
+          ]
+        },
+        "indexes": {
+          "dtype": "torch.int64",
+          "shape": []
+        },
+        "labels": {
+          "dtype": "torch.int64",
+          "shape": []
+        }
+      },
+      "label_range": {
+        "eval_all_labelled": [
+          1,
+          6
+        ],
+        "released_test": [
+          1,
+          6
+        ],
+        "test_fixed": [
+          1,
+          6
+        ],
+        "train": [
+          1,
+          6
+        ],
+        "val": [
+          1,
+          6
+        ]
+      },
+      "mask_sha256": {
+        "test": "9f20d9df551c07019ddde1bd7459f0f875efca0dc5f9a6a0b033a052a65121c8",
+        "train": "04d471797d53ee8ca2639245cbbcc0af598d7681e2ddd41f191ace2bc1a051cf"
+      },
+      "normalized_dtypes": {
+        "hsi": "float32",
+        "radar": "float32"
+      },
+      "num_classes": 6,
+      "padded_cube_shapes_hwc_float32": {
+        "hsi": [
+          176,
+          610,
+          63
+        ],
+        "radar": [
+          176,
+          610,
+          1
+        ]
+      },
+      "patch_shapes_chw": {
+        "hsi": [
+          63,
+          11,
+          11
+        ],
+        "radar": [
+          1,
+          11,
+          11
+        ]
+      },
+      "patch_size": 11,
+      "preprocessing": {
+        "fixed_test_pixels_inside_fixed_training_windows": {
+          "count": 3968,
+          "description": "number of FIXED-split (paper table) test pixels lying inside the 11x11 patch window of at least one FIXED-split training pixel (training + validation subsets together); computed from the fixed masks for every protocol",
+          "note": "computed from the FIXED Table-4 split; it does NOT describe this diagnostic's own (released-protocol) training samples, whose leakage is reported under intentional_leakage",
+          "of": 29395,
+          "percent": 13.498894369790781
+        },
+        "hsi": {
+          "argmax": {
+            "channel": 9,
+            "col": 111,
+            "pixel_set": "unlabelled",
+            "row": 47
+          },
+          "argmin": {
+            "channel": 59,
+            "col": 88,
+            "pixel_set": "test",
+            "row": 1
+          },
+          "max": 6427.0,
+          "min": 6.0,
+          "normalized_dtype": "float32",
+          "source_dtype": "float32"
+        },
+        "normalization": "global_minmax_full_image",
+        "radar": {
+          "argmax": {
+            "channel": 0,
+            "col": 565,
+            "pixel_set": "unlabelled",
+            "row": 155
+          },
+          "argmin": {
+            "channel": 0,
+            "col": 63,
+            "pixel_set": "unlabelled",
+            "row": 0
+          },
+          "max": 20.15228271484375,
+          "min": 0.0,
+          "normalized_dtype": "float32",
+          "source_dtype": "float32"
+        },
+        "uses_test_covariates": true,
+        "uses_test_labels": false
+      },
+      "protocol": "released_code_intended",
+      "raw_dtypes": {
+        "hsi": "float32",
+        "radar": "float32"
+      },
+      "raw_shapes": {
+        "hsi": [
+          166,
+          600,
+          63
+        ],
+        "radar": [
+          166,
+          600
+        ]
+      },
+      "sample_counts": {
+        "eval_all_labelled": 30214,
+        "released_test": 88185,
+        "test_fixed": 29395,
+        "train": 1965,
+        "val": 492
+      },
+      "split_provenance": {
+        "match_stats": {
+          "test": {
+            "max_full_patch_abs_err": 2.980132951524439e-08,
+            "n": 29395,
+            "samples_with_tied_centre": 31
+          },
+          "train": {
+            "max_full_patch_abs_err": 2.9796635825363182e-08,
+            "n": 819,
+            "samples_with_tied_centre": 0
+          }
+        },
+        "match_tol": 1e-06,
+        "mft_sha256": {
+          "hsi_test": "a71a410d39a55f16857d551566c5d5a63a11ca666fc6418d017f0503f5238b17",
+          "hsi_train": "96a349848781ff4aab34750333fd3865c95f45b4f0867f7a08fff5ea4935f82c",
+          "lidar_test": "123a7e864787fb7d7218f2ee1e5f94c416a2ec63d717c1e4176c5c3eddf11f00",
+          "lidar_train": "779f508b89827ed14abe21871fbbc0adba69f516888cf50ba544836ea5d4de57",
+          "y_test": "58a726d2ee7b6265bd513e4bd9209f1c80eb4a43b2facc4aac4a590359c57552",
+          "y_train": "ff339a2e9893d7a37564daeae12fb7b6d8bcbd4095174445b5de78f1cb6a453f"
+        },
+        "mft_size": {
+          "hsi_test": 1792624872,
+          "hsi_train": 49946088,
+          "lidar_test": 28454552,
+          "lidar_train": 792984,
+          "y_test": 235344,
+          "y_train": 6736
+        },
+        "patch_size": 11,
+        "radar_channel": 0,
+        "scene_sha256": {
+          "hsi": "7b965fd405314b5c91451042e547a1923be6f5a38c6da83969032cff79729280",
+          "labels": "7e3fb2a2ea22c2661dfc768db3cb93c9643b324e7e64fadedfa57f5edbf1818f",
+          "radar": "a04dc90368d6a7b4f9d3936024ba9fef4105456c090daa14fff31b8b79e94ab1"
+        },
+        "version": 1
+      },
+      "split_source": "MFT patch files -> recovered coordinates (audit H.1)",
+      "validation_split": {
+        "level": "augmented samples (released code)",
+        "random_state": 128,
+        "ratio": 0.2
+      }
+    }
+  },
+  "report_version": 1,
+  "specification": "docs/PHASE3A_DATASET_SPEC.md",
+  "unresolved_discrepancies_and_limitations": [
+    {
+      "id": "trento_precision",
+      "text": "Trento HSI/LiDAR files available here are float32, so the released min-max formula runs in float32. If the authors' (unavailable) Baidu HSI.mat/LiDAR.mat were float64, their normalised values would differ by up to ~1e-7 relative. Cannot be verified without the authors' files."
+    },
+    {
+      "id": "authors_input_files",
+      "text": "The authors' Baidu-hosted HSI.mat/LiDAR.mat/gt.mat cannot be byte-compared. Counts, band numbers and dimensions match the paper tables and the band counts hard-coded in main_test.py."
+    },
+    {
+      "id": "augsburg_berlin_original_pipeline",
+      "text": "The released code contains no Augsburg or Berlin data pipeline (data_loader.py is Trento-only; the released cache approach would need ~165 GB of patches for Berlin). How the authors produced their Augsburg and Berlin results cannot be determined."
+    },
+    {
+      "id": "unrecoverable_augmentation_draws",
+      "text": "The released data_loader.py never seeds np.random; the authors' augmentation draws are unrecoverable. aug_seed = 430 is a deterministic reconstruction of the cache-once workflow (one realisation shared by all runs). Agreement with the paper can only be statistical."
+    },
+    {
+      "id": "trento_split_source",
+      "text": "The fixed Trento split is recovered from MFT patch files (exact full-patch matches, audit H.1); it equals the split MFT used, which the paper cites, but is not taken from an authors' file."
+    },
+    {
+      "id": "berlin_parity_scope",
+      "text": "Berlin normalisation parity is a spot check (2,000 pixels x all bands) plus the element-wise argument and synthetic chunking tests; a full original-function comparison was not run for memory reasons."
+    },
+    {
+      "id": "spot_checks",
+      "text": "Checks marked 'spot' compare the stated subsets only; see parity_and_verification."
+    }
+  ]
+}

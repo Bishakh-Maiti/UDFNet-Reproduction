@@ -22,7 +22,7 @@ dataset:
   normalization: global_minmax
   val_ratio: 0.2
   val_random_state: 128
-  augmentation: {copies: 3, noise_std: 0.02}
+  augmentation: {copies: 3, noise_std: 0.02, aug_seed: 430}   # aug_seed: Phase 3A Decision B
   paths:
     # File locations (null here) are set per machine in configs/local_paths.yaml (git-ignored);
     # see configs/local_paths.example.yaml.

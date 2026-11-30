@@ -40,6 +40,21 @@ three datasets.
 | `max_epochs = 500`, seeds 430–439 | [inference] | Paper: 500 epochs, seed 430, 10 runs (seeds unspecified). |
 | `ReduceLROnPlateau(max, 50, 0.3)` without `verbose` | [preserved]/[impl] | Inert: can never fire before early stopping (patience 20); LR stays 1e-4 (audit H.6). `verbose` no longer exists in torch 2.14. |
 
-## Data and protocol (to be completed in Phase 3)
+## Data and protocol (Phase 3; spec `docs/PHASE3A_DATASET_SPEC.md`, audit Sec. E, H.1–H.3)
 
-See audit Sec. E, H.1–H.3.
+Verified by `tests/test_datasets.py`, `tests/test_augmentation.py` and `scripts/inspect_datasets.py`.
+
+| Item | Label | Detail |
+|---|---|---|
+| `minmax_normalize`, `addZeroPadding`, patch window, `createPosWithoutZero` order | [preserved] | Equal (`np.array_equal`) to the original functions compiled from `data_loader.py`: full cubes for Trento and Augsburg, all labelled patches through `createImgCubeGenerator`. |
+| Normalisation evaluated in row chunks | [impl] | Same global `amin`/`amax` scalars and element-wise operations, so bit-identical. Tested on float32, uint16 and float64 inputs; Berlin spot-checked against the formula. Avoids a second 1.6 GB copy for Berlin. |
+| Trento input files | [protocol] | `Italy_hsi`, `Italy_lidar[..., 0]` and `allgrd`, used in place of the authors' Baidu `HSI.mat`/`LiDAR.mat`/`gt.mat`, which are not available. The fixed split is recovered from the MFT patch files (audit H.1). |
+| Augsburg/Berlin input files | [protocol] | Hong et al. `data_HS_LR`/`data_SAR_HR`/`TrainImage`/`TestImage`. The released code has no pipeline for these datasets. Band counts match `main_test.py` (180/4, 244/4). |
+| Fixed split instead of augment-then-random-split (D2) | [protocol] | Headline protocol, per the paper's Tables 1, 2 and 4. |
+| Pixel-level validation split before augmentation | [protocol] | **The validation set keeps the released code's behaviour of containing three augmented variants per validation pixel. Unlike the released code (defect D4), the split is made at pixel level before augmentation, so no original pixel contributes samples to both training and validation.** |
+| Test pixels never augmented; evaluation on test pixels only (D3) | [protocol] | Headline. `mainqmf`'s all-labelled-pixel evaluation exists only in the Trento diagnostic. |
+| Augmentation randomness | [inference] | **The released `data_loader.py` never seeds `np.random` and runs as a separate, cache-once script, so the authors' augmentation draws came from OS entropy and cannot be recovered. `aug_seed = 430` gives a deterministic reconstruction of the released cache-once workflow: one augmentation realisation shared by all ten runs, with runs differing only in training seed (430–439). Our runs are exactly reproducible; agreement with the paper can only be statistical. Sharing one realisation across runs is an inference from the released workflow, since the paper does not say how its 10 runs were produced.** |
+| Augmentation streams | [inference] | Clean training subset: `RandomState(430)`. Validation subset: `RandomState([430, 1])`. Diagnostic: `RandomState(430)` over all labelled pixels. Each stream walks its pixels in row-major order using the original call order. Lazy regeneration from per-pixel RNG-state snapshots is bit-identical to a sequential pass and to the original `data_aug_single_batch` (checks A–E). |
+| Sample order inside the train/val datasets | [inference] | Pixel-major `[p0v0, p0v1, p0v2, p1v0, …]` with pixels in row-major order, which is the layout of `data_aug_single_batch`'s output. Order only affects which samples the training data loader's shuffle draws. |
+| Trento released-code diagnostic | [protocol] | Audit H.2 R1–R10: augment all labelled pixels, then the de-shadowed first `splitTrainTestSet`, then the stratified 20% validation split. Leakage is reproduced on purpose: training and validation use 2,356 distinct pixels, 2,348 of which also appear in the released test set, and 2,239 of those are fixed Table 4 test pixels. Never a headline result. |
+| Global min-max uses whole-scene covariates | [preserved] | Transductive, no labels (audit H.3). Recorded per run: where the min/max come from, and the number of fixed-split test pixels inside the 11×11 window of at least one fixed-split training pixel (13.50% / 14.05% / 2.32%). |

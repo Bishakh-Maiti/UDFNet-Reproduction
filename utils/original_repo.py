@@ -57,6 +57,23 @@ def extract_functions(relpath, names, namespace):
     return {n: namespace[n] for n in names}
 
 
+def extract_function_occurrence(relpath, name, occurrence, namespace):
+    """Compile the ``occurrence``-th (0-based) top-level ``def name`` of an original file into ``namespace`` and
+    return it. Needed for ``data_loader.py``, which defines ``splitTrainTestSet`` twice (lines 49 and 236); the
+    module binds the second, so the first (per-class counts) can only be obtained this way. Nothing else runs."""
+    import ast
+    path = os.path.join(original_repo_path(), relpath)
+    with open(path, "r", encoding="utf-8") as f:
+        tree = ast.parse(f.read(), filename=path)
+    defs = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name]
+    if occurrence >= len(defs):
+        raise KeyError(f"{relpath}: only {len(defs)} definition(s) of {name!r}")
+    exec(compile(ast.Module(body=[defs[occurrence]], type_ignores=[]), path, "exec"), namespace)
+    fn = namespace[name]
+    fn.__original_lineno__ = defs[occurrence].lineno
+    return fn
+
+
 def original_classifiernet():
     return load_original_module(os.path.join("models", "ClassifierNet.py"), "udfnet_original_classifiernet")
 
