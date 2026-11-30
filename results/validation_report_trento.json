@@ -1,0 +1,1003 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "inventory",
+      "details": "completed 10/10; partial dirs none",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": null
+    },
+    {
+      "check": "mask_identity",
+      "details": "test-mask sha256 9f20d9df551c0701 vs dataset report 9f20d9df551c0701",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": null
+    },
+    {
+      "check": "hash",
+      "details": "config hash 39c27a76bd4da2b8; protocol fixed_split",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 95.6965 AA 94.2261 Kappa 94.2664",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: model_best.pt re-prediction identical (full set)",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 26, best 6 (first argmax 6), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "hash",
+      "details": "config hash 39c27a76bd4da2b8; protocol fixed_split",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 97.7241 AA 96.8799 Kappa 96.9591",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: model_best.pt re-prediction identical (full set)",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 26, best 6 (first argmax 6), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "hash",
+      "details": "config hash 39c27a76bd4da2b8; protocol fixed_split",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 97.7717 AA 96.8911 Kappa 97.0230",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: model_best.pt re-prediction identical (full set)",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 26, best 6 (first argmax 6), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "hash",
+      "details": "config hash 39c27a76bd4da2b8; protocol fixed_split",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 96.7852 AA 95.6566 Kappa 95.7067",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: model_best.pt re-prediction identical (full set)",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 27, best 7 (first argmax 7), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "hash",
+      "details": "config hash 39c27a76bd4da2b8; protocol fixed_split",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 94.5773 AA 94.1063 Kappa 92.7987",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: model_best.pt re-prediction identical (full set)",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 26, best 6 (first argmax 6), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "hash",
+      "details": "config hash 39c27a76bd4da2b8; protocol fixed_split",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 96.4790 AA 95.2441 Kappa 95.2965",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: model_best.pt re-prediction identical (full set)",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 27, best 7 (first argmax 7), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "hash",
+      "details": "config hash 39c27a76bd4da2b8; protocol fixed_split",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 98.2004 AA 96.5807 Kappa 97.5908",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: model_best.pt re-prediction identical (full set)",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 28, best 8 (first argmax 8), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "hash",
+      "details": "config hash 39c27a76bd4da2b8; protocol fixed_split",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 97.4281 AA 96.2974 Kappa 96.5636",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: model_best.pt re-prediction identical (full set)",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 25, best 5 (first argmax 5), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "hash",
+      "details": "config hash 39c27a76bd4da2b8; protocol fixed_split",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 98.0065 AA 96.0303 Kappa 97.3309",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: model_best.pt re-prediction identical (full set)",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 25, best 5 (first argmax 5), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "hash",
+      "details": "config hash 39c27a76bd4da2b8; protocol fixed_split",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 97.9078 AA 96.9841 Kappa 97.2000",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: model_best.pt re-prediction identical (full set)",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 26, best 6 (first argmax 6), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "aggregation",
+      "details": "summary means/stds recomputed from predictions",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": null
+    },
+    {
+      "check": "separation",
+      "details": "summary references only fixed_split runs",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": null
+    },
+    {
+      "check": "inventory",
+      "details": "completed 10/10; partial dirs none",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": null
+    },
+    {
+      "check": "mask_identity",
+      "details": "test-mask sha256 9f20d9df551c0701 vs dataset report 9f20d9df551c0701",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": null
+    },
+    {
+      "check": "hash",
+      "details": "config hash 21b8266f5bf49a4f; protocol released_code_intended",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "metrics",
+      "details": "test_fixed: OA 99.4795 AA 98.9534 Kappa 99.3025",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "coverage",
+      "details": "test_fixed: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "checkpoint",
+      "details": "test_fixed: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "metrics",
+      "details": "eval_all_labelled: OA 99.4605 AA 98.6883 Kappa 99.2803",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "coverage",
+      "details": "eval_all_labelled: 30,214 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "checkpoint",
+      "details": "eval_all_labelled: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 35, best 15 (first argmax 15), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "hash",
+      "details": "config hash 21b8266f5bf49a4f; protocol released_code_intended",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "metrics",
+      "details": "test_fixed: OA 99.3468 AA 98.9555 Kappa 99.1247",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "coverage",
+      "details": "test_fixed: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "checkpoint",
+      "details": "test_fixed: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "metrics",
+      "details": "eval_all_labelled: OA 99.3314 AA 98.6558 Kappa 99.1081",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "coverage",
+      "details": "eval_all_labelled: 30,214 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "checkpoint",
+      "details": "eval_all_labelled: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 29, best 9 (first argmax 9), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "hash",
+      "details": "config hash 21b8266f5bf49a4f; protocol released_code_intended",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "metrics",
+      "details": "test_fixed: OA 99.3400 AA 99.0946 Kappa 99.1158",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "coverage",
+      "details": "test_fixed: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "checkpoint",
+      "details": "test_fixed: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "metrics",
+      "details": "eval_all_labelled: OA 99.3248 AA 98.7795 Kappa 99.0995",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "coverage",
+      "details": "eval_all_labelled: 30,214 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "checkpoint",
+      "details": "eval_all_labelled: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 30, best 10 (first argmax 10), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "hash",
+      "details": "config hash 21b8266f5bf49a4f; protocol released_code_intended",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "metrics",
+      "details": "test_fixed: OA 99.7993 AA 99.6966 Kappa 99.7310",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "coverage",
+      "details": "test_fixed: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "checkpoint",
+      "details": "test_fixed: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "metrics",
+      "details": "eval_all_labelled: OA 99.8014 AA 99.6735 Kappa 99.7351",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "coverage",
+      "details": "eval_all_labelled: 30,214 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "checkpoint",
+      "details": "eval_all_labelled: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 46, best 26 (first argmax 26), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "hash",
+      "details": "config hash 21b8266f5bf49a4f; protocol released_code_intended",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "metrics",
+      "details": "test_fixed: OA 99.6768 AA 99.4083 Kappa 99.5670",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "coverage",
+      "details": "test_fixed: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "checkpoint",
+      "details": "test_fixed: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "metrics",
+      "details": "eval_all_labelled: OA 99.6856 AA 99.4549 Kappa 99.5807",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "coverage",
+      "details": "eval_all_labelled: 30,214 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "checkpoint",
+      "details": "eval_all_labelled: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 48, best 28 (first argmax 28), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "hash",
+      "details": "config hash 21b8266f5bf49a4f; protocol released_code_intended",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "metrics",
+      "details": "test_fixed: OA 99.4693 AA 99.2019 Kappa 99.2890",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "coverage",
+      "details": "test_fixed: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "checkpoint",
+      "details": "test_fixed: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "metrics",
+      "details": "eval_all_labelled: OA 99.4671 AA 99.0575 Kappa 99.2893",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "coverage",
+      "details": "eval_all_labelled: 30,214 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "checkpoint",
+      "details": "eval_all_labelled: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 39, best 19 (first argmax 19), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "hash",
+      "details": "config hash 21b8266f5bf49a4f; protocol released_code_intended",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "metrics",
+      "details": "test_fixed: OA 99.5680 AA 99.3309 Kappa 99.4211",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "coverage",
+      "details": "test_fixed: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "checkpoint",
+      "details": "test_fixed: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "metrics",
+      "details": "eval_all_labelled: OA 99.5697 AA 99.2523 Kappa 99.4261",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "coverage",
+      "details": "eval_all_labelled: 30,214 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "checkpoint",
+      "details": "eval_all_labelled: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 32, best 12 (first argmax 12), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "hash",
+      "details": "config hash 21b8266f5bf49a4f; protocol released_code_intended",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "metrics",
+      "details": "test_fixed: OA 99.6496 AA 99.4392 Kappa 99.5305",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "coverage",
+      "details": "test_fixed: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "checkpoint",
+      "details": "test_fixed: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "metrics",
+      "details": "eval_all_labelled: OA 99.6260 AA 99.1133 Kappa 99.5011",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "coverage",
+      "details": "eval_all_labelled: 30,214 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "checkpoint",
+      "details": "eval_all_labelled: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 34, best 14 (first argmax 14), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "hash",
+      "details": "config hash 21b8266f5bf49a4f; protocol released_code_intended",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "metrics",
+      "details": "test_fixed: OA 99.6870 AA 99.5239 Kappa 99.5806",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "coverage",
+      "details": "test_fixed: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "checkpoint",
+      "details": "test_fixed: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "metrics",
+      "details": "eval_all_labelled: OA 99.6823 AA 99.4031 Kappa 99.5762",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "coverage",
+      "details": "eval_all_labelled: 30,214 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "checkpoint",
+      "details": "eval_all_labelled: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 34, best 14 (first argmax 14), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "hash",
+      "details": "config hash 21b8266f5bf49a4f; protocol released_code_intended",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "metrics",
+      "details": "test_fixed: OA 99.5952 AA 99.4372 Kappa 99.4577",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "coverage",
+      "details": "test_fixed: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "checkpoint",
+      "details": "test_fixed: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "metrics",
+      "details": "eval_all_labelled: OA 99.6061 AA 99.4582 Kappa 99.4748",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "coverage",
+      "details": "eval_all_labelled: 30,214 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "checkpoint",
+      "details": "eval_all_labelled: model_best.pt re-prediction identical (full set)",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 35, best 15 (first argmax 15), stop early_stop, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "aggregation",
+      "details": "summary means/stds recomputed from predictions",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": null
+    },
+    {
+      "check": "separation",
+      "details": "summary references only released_code_intended runs",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": null
+    },
+    {
+      "check": "bitwise_rerun",
+      "details": "retrained into experiments/_verify: metrics, log and predictions identical",
+      "group": "trento_clean",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "bitwise_rerun",
+      "details": "retrained into experiments/_verify: metrics, log and predictions identical",
+      "group": "trento_diagnostic",
+      "passed": true,
+      "seed": 430
+    }
+  ],
+  "groups": [
+    "trento_clean",
+    "trento_diagnostic"
+  ],
+  "mode": "final",
+  "seeds": [
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439
+  ],
+  "time": "2026-11-30T19:23:12+05:30"
+}

@@ -15,7 +15,7 @@ The original repository (`../UDFNet-Original`, read-only) is used only for read-
 | 2 | Architecture, parameter-count and equivalence verification | **done** |
 | 3 | Dataset pipelines (fixed splits, Trento split recovery, validation checks; `docs/PHASE3A_DATASET_SPEC.md`) | **done** |
 | 4 | Training and evaluation pipeline (`docs/PHASE4A_TRAINING_AUDIT.md`, `docs/PHASE4B_SMOKE_TEST_REPORT.md`) | **implemented** (4B; under review) |
-| 5 | Benchmark reproduction (10 seeds × 3 datasets) | pending |
+| 5 | Benchmark reproduction (10 seeds × 3 datasets) | **Trento done** (Group A clean + diagnostic: `results/trento_campaign_report.md`); Trento Group B not implemented; Augsburg / Berlin pending |
 
 ## Setup
 
