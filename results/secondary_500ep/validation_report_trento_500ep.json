@@ -1,0 +1,470 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "inventory",
+      "details": "completed 10/10; partial dirs none",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": null
+    },
+    {
+      "check": "mask_identity",
+      "details": "test-mask sha256 9f20d9df551c0701 vs dataset report 9f20d9df551c0701",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": null
+    },
+    {
+      "check": "hash",
+      "details": "config hash 401705f2f86bd579; protocol fixed_split",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 97.9656 AA 96.2007 Kappa 97.2775",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: checkpoint.pt re-prediction identical (full set)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 500, best 6 (first argmax 6), stop max_epochs, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "hash",
+      "details": "config hash 401705f2f86bd579; protocol fixed_split",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 97.9316 AA 96.8116 Kappa 97.2319",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: checkpoint.pt re-prediction identical (full set)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 500, best 6 (first argmax 6), stop max_epochs, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "hash",
+      "details": "config hash 401705f2f86bd579; protocol fixed_split",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 97.8330 AA 97.1167 Kappa 97.1039",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: checkpoint.pt re-prediction identical (full set)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 500, best 6 (first argmax 6), stop max_epochs, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "hash",
+      "details": "config hash 401705f2f86bd579; protocol fixed_split",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 97.7207 AA 96.0812 Kappa 96.9494",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: checkpoint.pt re-prediction identical (full set)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 500, best 7 (first argmax 7), stop max_epochs, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "hash",
+      "details": "config hash 401705f2f86bd579; protocol fixed_split",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 98.1153 AA 97.2945 Kappa 97.4786",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: checkpoint.pt re-prediction identical (full set)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 500, best 6 (first argmax 6), stop max_epochs, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "hash",
+      "details": "config hash 401705f2f86bd579; protocol fixed_split",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 98.0439 AA 96.6140 Kappa 97.3827",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: checkpoint.pt re-prediction identical (full set)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 500, best 7 (first argmax 7), stop max_epochs, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "hash",
+      "details": "config hash 401705f2f86bd579; protocol fixed_split",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 97.6901 AA 96.4450 Kappa 96.9104",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: checkpoint.pt re-prediction identical (full set)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 500, best 8 (first argmax 8), stop max_epochs, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "hash",
+      "details": "config hash 401705f2f86bd579; protocol fixed_split",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 97.6969 AA 96.3918 Kappa 96.9187",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: checkpoint.pt re-prediction identical (full set)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 500, best 5 (first argmax 5), stop max_epochs, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "hash",
+      "details": "config hash 401705f2f86bd579; protocol fixed_split",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 98.3126 AA 97.2686 Kappa 97.7409",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: checkpoint.pt re-prediction identical (full set)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 500, best 5 (first argmax 5), stop max_epochs, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "hash",
+      "details": "config hash 401705f2f86bd579; protocol fixed_split",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "metrics",
+      "details": "test: OA 98.1255 AA 96.8229 Kappa 97.4902",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "coverage",
+      "details": "test: 29,395 pixels, coordinates and labels identical to the mask-derived set",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "checkpoint",
+      "details": "test: checkpoint.pt re-prediction identical (full set)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "training_log",
+      "details": "epochs 500, best 6 (first argmax 6), stop max_epochs, LR constant True, non-finite per epoch [1, 0, 0]...",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 439
+    },
+    {
+      "check": "aggregation",
+      "details": "summary means/stds recomputed from predictions",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": null
+    },
+    {
+      "check": "separation",
+      "details": "summary references only secondary runs",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": null
+    },
+    {
+      "check": "ab_crosscheck",
+      "details": "Group B epochs 1-26 identical to the Group A log (all columns except the scheduler counter)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 430
+    },
+    {
+      "check": "ab_crosscheck",
+      "details": "Group B epochs 1-26 identical to the Group A log (all columns except the scheduler counter)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 431
+    },
+    {
+      "check": "ab_crosscheck",
+      "details": "Group B epochs 1-26 identical to the Group A log (all columns except the scheduler counter)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 432
+    },
+    {
+      "check": "ab_crosscheck",
+      "details": "Group B epochs 1-27 identical to the Group A log (all columns except the scheduler counter)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 433
+    },
+    {
+      "check": "ab_crosscheck",
+      "details": "Group B epochs 1-26 identical to the Group A log (all columns except the scheduler counter)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 434
+    },
+    {
+      "check": "ab_crosscheck",
+      "details": "Group B epochs 1-27 identical to the Group A log (all columns except the scheduler counter)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 435
+    },
+    {
+      "check": "ab_crosscheck",
+      "details": "Group B epochs 1-28 identical to the Group A log (all columns except the scheduler counter)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 436
+    },
+    {
+      "check": "ab_crosscheck",
+      "details": "Group B epochs 1-25 identical to the Group A log (all columns except the scheduler counter)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 437
+    },
+    {
+      "check": "ab_crosscheck",
+      "details": "Group B epochs 1-25 identical to the Group A log (all columns except the scheduler counter)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 438
+    },
+    {
+      "check": "ab_crosscheck",
+      "details": "Group B epochs 1-26 identical to the Group A log (all columns except the scheduler counter)",
+      "group": "trento_500ep",
+      "passed": true,
+      "seed": 439
+    }
+  ],
+  "groups": [
+    "trento_500ep"
+  ],
+  "mode": "final",
+  "seeds": [
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439
+  ],
+  "time": "2026-12-01T16:46:31+05:30"
+}

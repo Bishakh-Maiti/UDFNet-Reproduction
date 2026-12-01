@@ -3,14 +3,15 @@
 Status:
 * **Sections 1–12: approved 2026-11-30** (Group A: the pre-registered plan).
 * **Section 13, Group B:** the protocol is specified by the user's Trento campaign instruction: 500 epochs, no early
-  stopping, final-epoch evaluation, and the scheduler disabled at a constant LR of 1e-4. It is **implemented and
-  tested for Trento only, not yet run** (Section 13.9). Augsburg and Berlin Group B are not implemented.
+  stopping, final-epoch evaluation, and the scheduler disabled at a constant LR of 1e-4. For Trento it is
+  **implemented, tested, committed (`20fd3a2`) and executed** (Sections 13.9 and 15). Augsburg and Berlin Group B
+  are not implemented.
 * **Executed (Trento only):**
-  * pre-flight, twice, both passed;
+  * pre-flight, three times, all passed (the third froze the Group B hash);
   * Group A clean, 10 of 10 runs (seed 430 is the pilot, preserved);
   * Group A diagnostic, 10 of 10 runs;
-  * independent validation: 140 of 140 checks passed;
-  * see Section 14.
+  * Group A independent validation: 140 of 140 checks passed (see Section 14);
+  * Group B, 10 of 10 runs, each exactly 500 epochs; independent validation 64 of 64 checks passed (see Section 15).
 * Augsburg and Berlin have not been started.
 
 Code baseline: commit `65bed94` (Phase 4B). Specification: `docs/PHASE4A_TRAINING_AUDIT.md` (approved).
@@ -290,7 +291,7 @@ would suspend the process; recovery would then restart that run from scratch.
 
 ---
 
-## 13. Post-pilot amendment: Group B secondary analysis (decided for Trento; Trento implemented, not yet run)
+## 13. Post-pilot amendment: Group B secondary analysis (decided for Trento; Trento implemented and executed)
 
 ### 13.1 Decision record
 
@@ -432,7 +433,8 @@ before starting Augsburg or Berlin.** Group B for Augsburg and Berlin is not yet
 
 ### 13.9 Implementation status (Trento)
 
-Implemented and tested; not yet run. Differences from the 13.5 plan are **scope only**:
+Implemented, tested and committed (`20fd3a2`); executed on 2026-12-01 (Section 15). Differences from the 13.5 plan
+are **scope only**:
 
 | 13.5 item | Implemented |
 |---|---|
@@ -487,4 +489,37 @@ the Group A campaign ran. It is a generated Group A output and is deliberately l
 | Paper, Table 8 | 99.76 ± 0.09 | 99.58 ± 0.15 | 99.69 ± 0.11 |
 | Group A clean (headline) | 97.06 ± 1.18 | 95.89 ± 1.07 | 96.07 ± 1.56 |
 | Group A diagnostic (leakage-affected) | 99.56 ± 0.15 | 99.30 ± 0.25 | 99.41 ± 0.20 |
-| Group B | not run | not run | not run |
+| Group B | not run at the time (Section 15) | not run at the time | not run at the time |
+
+---
+
+## 15. Trento Group B execution record (2026-12-01)
+
+| Step | Outcome |
+|---|---|
+| Code | Commit `20fd3a2` (Group B implementation; 187 tests passed before the commit) |
+| Pre-flight | Passed 8/8 on `20fd3a2`: 187 tests, exact parameter counts, max \|Δ\| = 0 vs. original, dataset report byte-identical, all four Group A hashes unchanged, Group B hash `401705f2f86bd579…` frozen, all group subtrees disjoint, environment OK. The manifest was backed up first to `experiments/_preflight/campaign_manifest.before_groupB_20261201.json`. |
+| Campaign | `python scripts/run_campaign.py --blocks trento_500ep`, seeds 430–439, sequential, one GPU process. 10/10 complete, all per-run halt checks passed, no halt. Wall clock 6 h 05 min (10:40–16:45 IST); 36.3 min training per run on average. Console log: `experiments/_progress/trento_groupB_console.log`. |
+| Per-run facts | Every run: exactly 500 epochs (`stop_reason = max_epochs`); LR 1e-4 at every epoch (0 reductions); no scheduler, no early stopping; final-epoch `checkpoint.pt` evaluated; no `model_best.pt` written; all 29,395 fixed test pixels evaluated exactly once. |
+| Independent validation | `results/secondary_500ep/validation_report_trento_500ep.json`: **64/64 checks passed**. These cover inventory, mask identity, hashes, coverage, metric recomputation, full-set re-prediction from `checkpoint.pt`, training logs, aggregation and separation. The 13.4 A/B cross-check passed for all 10 seeds: Group B epochs 1–E_A (E_A = 25–28) are identical to the Group A log. |
+| Reports | `results/secondary_500ep/trento_summary.json`, `results/comparison_secondary_500ep.md`, `results/secondary_500ep/trento_group_b_report.md` (generator: `scripts/trento_group_b_report.py`) |
+| Reproducibility of reports | Regenerated from the saved outputs into a temporary directory, the following are byte-identical to the committed files: all three Group B files (summary, comparison, report); the Group A summaries; and `comparison.md`. The re-run validation report is identical apart from its timestamp. `results/trento_campaign_report.md` is byte-identical when regenerated against the Group-A-era manifest (the backup above). Against the current manifest it differs in exactly one field, the code commit it prints (`20fd3a2` instead of `65bed94`). The generator reads that commit from the manifest, and the Group B pre-flight correctly updated it. The committed Group A report is left unchanged. |
+
+| Trento (fixed Table-4 test pixels; 10 runs; mean ± sample std) | OA (%) | AA (%) | Kappa (×100) | Roads (%) |
+|---|---|---|---|---|
+| Paper, Table 8 | 99.76 ± 0.09 | 99.58 ± 0.15 | 99.69 ± 0.11 | 99.18 |
+| Group A clean (headline) | 97.06 ± 1.18 | 95.89 ± 1.07 | 96.07 ± 1.56 | 85.26 ± 5.82 |
+| Group A diagnostic (leakage-affected) | 99.56 ± 0.15 | 99.30 ± 0.25 | 99.41 ± 0.20 | 97.90 ± 1.00 |
+| **Group B** (500 epochs, constant LR, final epoch) | **97.94 ± 0.21** | **96.70 ± 0.43** | **97.25 ± 0.28** | **86.52 ± 2.52** |
+
+**Findings and their limits:**
+1. **Group B improves on Group A clean:** OA +0.89, AA +0.82, Kappa +1.17. OA is higher on 9 of 10 seeds, and the OA
+   std falls from 1.18 to 0.21. This is descriptive; no significance test was pre-registered.
+2. **Group B remains below the paper:** OA −1.82, AA −2.88, Kappa −2.44. The best single run reaches 98.31 OA.
+3. **Roads remains the weakest clean-split class** in both Group A clean and Group B.
+4. **Training length and the evaluated checkpoint changed together:** 500 epochs, and epoch 500 instead of the
+   epoch-5–8 best-validation checkpoint. Their individual effects **cannot be separated** with these runs.
+   Validation accuracy is 100% from epochs 5–8 through epoch 500, so it cannot discriminate between the checkpoints.
+5. **The diagnostic result does not prove that data leakage alone explains the paper's result.** The diagnostic
+   differs from the clean groups in its training pixels (a larger set that overlaps the test pixels) and in
+   training length (29–48 epochs), as well as in leakage.
