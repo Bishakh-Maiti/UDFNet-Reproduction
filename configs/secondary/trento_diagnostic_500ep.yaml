@@ -1,0 +1,18 @@
+# Group C (secondary analysis): Trento released-code augment-before-split DIAGNOSTIC pipeline + paper Algorithm 1
+# training length. Run ONLY through the standalone entry point `group_c.py` (never through scripts/run_campaign.py).
+# Inherits EVERYTHING from the Group A diagnostic config (configs/trento_repo_protocol.yaml -> configs/trento.yaml):
+# data, released split chain (R1-R10), x3 augment-all-then-split, aug_seed, model, losses, Adam 1e-4 / 1e-5,
+# batch 64, grad accumulation x3, seeds 430-439. It overrides exactly the four Group B settings:
+#   * output root          -> separate tree, never mixed with Group A or Group B
+#   * early stopping       -> disabled (exactly max_epochs = 500 epochs)
+#   * LR scheduler         -> none (constant LR 1e-4; mode/patience/factor inherited from the base are ignored)
+#   * checkpoint selection -> final epoch (no best-validation selection; model_best.pt is not written)
+base: ../trento_repo_protocol.yaml
+
+experiment:
+  output_root: experiments/secondary_diagnostic_500ep
+
+train:
+  early_stop_patience: null
+  lr_scheduler: {type: none}
+  checkpoint_selection: final_epoch

@@ -15,7 +15,7 @@ The original repository (`../UDFNet-Original`, read-only) is used only for read-
 | 2 | Architecture, parameter-count and equivalence verification | **done** |
 | 3 | Dataset pipelines (fixed splits, Trento split recovery, validation checks; `docs/PHASE3A_DATASET_SPEC.md`) | **done** |
 | 4 | Training and evaluation pipeline (`docs/PHASE4A_TRAINING_AUDIT.md`, `docs/PHASE4B_SMOKE_TEST_REPORT.md`) | **implemented** (4B; under review) |
-| 5 | Benchmark reproduction (10 seeds × 3 datasets) | **Trento done**: Group A clean + diagnostic (`results/trento_campaign_report.md`) and Group B (`results/secondary_500ep/trento_group_b_report.md`); Augsburg / Berlin pending |
+| 5 | Benchmark reproduction (10 seeds × 3 datasets) | **Trento done**: Group A clean + diagnostic (`results/trento_campaign_report.md`) and Group B (`results/secondary_500ep/trento_group_b_report.md`); Trento Group C implemented, not yet run; Augsburg / Berlin pending |
 
 ### Trento results (10 runs each, seeds 430–439, fixed Table-4 test pixels; mean ± sample std)
 
@@ -61,6 +61,37 @@ in §13.9).
 * Launch, after a passed pre-flight (already done for Trento): `python scripts/run_campaign.py --blocks trento_500ep`. **Always pass
   `--blocks`.** Without it the runner executes every defined group, including Augsburg and Berlin.
 
+### Group C (secondary analysis, Trento): implemented and tested, not yet run
+
+**Why:** the Group A diagnostic (augment-before-split) scores far higher than Group A clean, but it also trains for
+a different length (29–48 epochs). Group C gives the diagnostic data pipeline the **same training protocol as Group
+B** (exactly 500 epochs, constant LR 1e-4, no scheduler, no early stopping, final-epoch model). Comparing B with C
+asks: *does the released Trento data pipeline give substantially higher test performance when training duration and
+checkpoint selection are held constant?* The B−C difference still bundles two things:
+1. leakage: 2,239 of the evaluated test pixels have augmented copies in training/validation;
+2. a different, larger set of distinct training pixels: 2,356, against Group B's 819.
+
+It does **not** establish how the paper's numbers were produced.
+
+| | Data pipeline | Training | Evaluated pixels |
+|---|---|---|---|
+| Group A clean | fixed split, then augment | released (early stop, best-val checkpoint) | 29,395 fixed test pixels |
+| Group A diagnostic | released augment-before-split | released | same 29,395 (+ all 30,214 labelled) |
+| Group B | fixed split, then augment | 500 epochs, final epoch | same 29,395 |
+| **Group C** | released augment-before-split (= A diagnostic) | 500 epochs, final epoch (= B) | same 29,395 (+ all 30,214 labelled) |
+
+* **Standalone and strictly additive.** It runs only through `group_c.py`:
+  * it is not registered in `scripts/run_campaign.py`;
+  * it has its own manifest (`experiments/secondary_diagnostic_500ep/group_c_manifest.json`);
+  * it only *reads* the Group A/B frozen hashes;
+  * no existing code, config or test file was changed to add it.
+* Config: `configs/secondary/trento_diagnostic_500ep.yaml`. It inherits the Group A diagnostic config and overrides
+  only the four Group B keys. Frozen hash: recorded by `python group_c.py preflight`.
+* Commands: `python group_c.py preflight | run | validate --repredict | aggregate | report | prefix-check --seed N`.
+* Outputs: `experiments/secondary_diagnostic_500ep/trento/released_code_intended/seed_<n>/` (git-ignored). Results go
+  to `results/secondary_diagnostic_500ep/`.
+* Specification and verified data pipeline: `docs/PHASE4C_EXECUTION_PLAN.md` §16.
+
 ## Setup
 
 ```
@@ -102,6 +133,7 @@ datasets/   preprocessing · augmentation (lazy, exact) · base (patch datasets)
 training/   losses.py (CE×3 + ranking loss + optional AsyFFNet L1) · optimizer · trainer (released loop) ·
             evaluation · experiment (per-run outputs, restart-from-scratch recovery)
 main.py     entry point (one dataset bundle, one run per seed)
+group_c.py  standalone Group C entry point (pre-flight, run, validate, aggregate, report; own manifest)
 utils/      config · parameter_count · original_repo (read-only loader) · equivalence
 scripts/    verify_parameters.py · verify_against_original.py
 tests/      pytest suite

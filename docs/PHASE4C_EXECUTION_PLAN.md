@@ -6,6 +6,9 @@ Status:
   stopping, final-epoch evaluation, and the scheduler disabled at a constant LR of 1e-4. For Trento it is
   **implemented, tested, committed (`20fd3a2`) and executed** (Sections 13.9 and 15). Augsburg and Berlin Group B
   are not implemented.
+* **Section 16, Group C (Trento):** the released augment-before-split pipeline with Group B training, requested by
+  the user after Group B. **Implemented and tested; not yet run** (awaiting approval). Runs only through the
+  standalone `group_c.py`.
 * **Executed (Trento only):**
   * pre-flight, three times, all passed (the third froze the Group B hash);
   * Group A clean, 10 of 10 runs (seed 430 is the pilot, preserved);
@@ -523,3 +526,79 @@ the Group A campaign ran. It is a generated Group A output and is deliberately l
 5. **The diagnostic result does not prove that data leakage alone explains the paper's result.** The diagnostic
    differs from the clean groups in its training pixels (a larger set that overlaps the test pixels) and in
    training length (29–48 epochs), as well as in leakage.
+
+---
+
+## 16. Group C: released augment-before-split pipeline + 500-epoch final-epoch training (Trento)
+
+### 16.1 Purpose and decision record
+
+| | |
+|---|---|
+| Date | 2026-12-01, **after** the Trento Group A and Group B results were known |
+| Requested by | the user, as an additional controlled experiment |
+| Question | Does the released Trento data pipeline (augment-before-split) give substantially higher test performance than the clean split **when training duration and checkpoint selection are held constant**? |
+| Why it is needed | The Group A diagnostic−clean difference confounds the data pipeline with training length: the diagnostic runs 29–48 epochs and the clean runs 25–28, with different best epochs (`docs/DEVIATIONS.md`, "Diagnostic validation does not saturate"). Group B fixed the training protocol only for the clean pipeline. Group C applies the same protocol to the diagnostic pipeline, so B vs. C differ **only in the data pipeline**. |
+| Integrity | Post-hoc, secondary analysis. It never replaces, selects or adjusts Group A or B. Test results are used only for reporting. It **cannot** establish how the paper's numbers were produced; the paper's exact evaluation split must still be established from its methodology or the authors' code. |
+
+### 16.2 Definition
+
+| | Group B | **Group C** | Group A diagnostic |
+|---|---|---|---|
+| Data pipeline | fixed split, then ×3 augmentation | **released: ×3 augmentation of all 30,214 labelled pixels, then the released split** (audit H.2 R1–R10) | same as C |
+| Training | 500 epochs, constant LR 1e-4, no scheduler, no early stopping | **same as B** | released (early stop 20, inert scheduler) |
+| Evaluated checkpoint | final epoch (500) | **final epoch (500)** | best-validation (`model_best.pt`) |
+| Evaluated pixels | 29,395 fixed Table-4 test pixels (`test`) | **the same 29,395 (`test_fixed`)**, plus all 30,214 labelled (`eval_all_labelled`) | same as C |
+| Config | `configs/secondary/trento_500ep.yaml` | **`configs/secondary/trento_diagnostic_500ep.yaml`**: `base: ../trento_repo_protocol.yaml`, overriding exactly `experiment.output_root`, `train.early_stop_patience: null`, `train.lr_scheduler.type: none`, `train.checkpoint_selection: final_epoch` | `configs/trento_repo_protocol.yaml` |
+
+Seeds 430–439. Model, preprocessing (global min-max), augmentation (`aug_seed` 430, ×3, noise 0.02), losses,
+Adam 1e-4 / 1e-5, batch 64 and gradient accumulation ×3 are all inherited unchanged.
+
+### 16.3 Verified diagnostic data pipeline (`datasets/repo_protocol.py`, unchanged)
+
+| Step | Exact rule |
+|---|---|
+| Augmentation | Every labelled pixel (30,214, in row-major order) gets three variants `[original, flip(axis=1)(patch + N(0, 0.02)), rot90(k)]`. They are generated lazily from one stream `RandomState(430)` in the original call order. Sample `s` = pixel `s // 3`, variant `s % 3`. |
+| Split | The released (de-shadowed) first `splitTrainTestSet`, per class: `shuffle(random_state=128)` of the 90,642 augmented samples. The first `3 × Table-4 test count` samples form the released "test" set; the rest form the training pool. Then the stratified 20% validation split (`train_test_split(test_size=0.2, random_state=128)`) on the augmented training samples. |
+| Pixel identity | Tracked by `pixel_of` / `variant_of` per sample. Augmented copies of one pixel **do** cross the boundaries. Distinct source pixels: train 1,894 (1,965 samples) and validation 486 (492 samples), 2,356 in total (24 in both). Of these, **2,348** also have copies in the released test set, and **2,239 are fixed Table-4 test pixels**. |
+| Released "test" | 88,185 augmented samples from 30,206 pixels. **Not evaluated**, neither in the released code's `mainqmf` nor here. |
+| Evaluated sets | `test_fixed`: the 29,395 fixed Table-4 test pixels, unaugmented, each exactly once. Its coordinates and labels are identical to the clean/Group B `test` set (verified by test, and per seed in validation). `eval_all_labelled`: all 30,214 labelled pixels, unaugmented, which is what `mainqmf` scores. |
+| Group B comparison | Group B trains on the **same numbers of samples** (1,965 training / 492 validation), but from 655 + 164 Table-4 training pixels (three variants each), none of them test pixels. |
+
+So the B−C difference combines (1) leakage of 2,239 test pixels (7.62% of `test_fixed`) into training/validation,
+and (2) a training set drawn from about three times as many distinct pixels across the whole scene. These runs
+cannot separate the two.
+
+### 16.4 Implementation: standalone and strictly additive
+
+New files only:
+
+| File | Role |
+|---|---|
+| `configs/secondary/trento_diagnostic_500ep.yaml` | Group C config (16.2) |
+| `group_c.py` | Standalone entry point with subcommands `preflight`, `run`, `validate [--repredict]`, `aggregate`, `report`, `prefix-check --seed N` |
+| `tests/test_group_c.py` | Group C tests and Group A/B preservation tests |
+
+**No existing code, config or test file was modified.** `group_c.py` *calls* existing public functions:
+* `datasets.build_datasets` (the diagnostic pipeline is selected by `experiment.protocol` alone);
+* `training.experiment.run_experiment` (the Group B options are driven purely by config);
+* helpers in `scripts/run_campaign.py`, `scripts/validate_results.py`, `scripts/aggregate_runs.py` and
+  `scripts/preflight.py`.
+
+Group C is **not** registered in `scripts/run_campaign.py`, so `run_campaign.py`, `preflight.py`,
+`aggregate_runs.py`, `validate_results.py` and `compare_to_paper.py` behave exactly as before. It keeps its own
+manifest, `experiments/secondary_diagnostic_500ep/group_c_manifest.json`. It reads
+`experiments/campaign_manifest.json` only to verify that the five frozen Group A/B hashes are unchanged.
+
+| Safeguard | Implementation |
+|---|---|
+| Pre-flight (`group_c.py preflight`) | Checks, in order: clean tracked tree; full test suite; parameter counts; equivalence with the original; dataset report regenerated byte-identical; the five Group A/B frozen hashes unchanged and Group C absent from `GROUPS`; config = diagnostic + exactly the four overrides, approved settings, seeds 430–439; Group C tree disjoint from all A/B subtrees; environment. Then it **freezes the Group C hash** in its own manifest. |
+| Run (`group_c.py run`) | Requires a passed Group C pre-flight at the current HEAD with no tracked changes, and the frozen hash. Seeds run sequentially in one process. Completed runs with the frozen hash are skipped. Interrupted runs restart from scratch (`.partial` → `.partial.failed-k`). A completed run with another hash halts and is never overwritten. A run failing its checks is quarantined (`.invalid-k`, files kept) and halts. |
+| Per-run checks | The Group B halt conditions applied to the diagnostic evaluation sets: exactly 500 epochs (`max_epochs`); constant LR; 0 LR reductions; Group B options recorded; no `model_best.pt`; exactly one non-finite batch loss (the released first batch); coverage and class counts of `test_fixed` (29,395) and `eval_all_labelled` (30,214); no duplicate coordinates; metrics recomputed independently. |
+| Validation (`group_c.py validate --repredict`) | Inventory; mask identity; hash; independent metrics; coverage against the mask-derived pixel sets; full-set re-prediction from `checkpoint.pt`; training log; **A/C cross-check** (Group C epochs 1–E_A identical to the Group A diagnostic log of the same seed); **population** (Group C `test_fixed` coordinates and labels identical to Group B `test`); aggregation; separation. |
+| Weight cross-check | Synthetic, with the actual A-diagnostic and C training sections: weights after E_A epochs are bit-identical (test). On real data, `group_c.py prefix-check --seed N` retrains E_A epochs into `experiments/_verify/secondary_diagnostic_500ep/` and compares with the diagnostic's `checkpoint.pt`. Optional; it trains on the GPU and is not run without approval. |
+
+### 16.5 Expected cost
+
+About 36 min per run, as for Group B (same sample counts and epochs). Evaluation covers 29,395 + 30,214 pixels
+instead of 29,395. Total about 6 h for 10 runs.
