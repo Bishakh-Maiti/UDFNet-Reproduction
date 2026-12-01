@@ -25,7 +25,7 @@ def fake_run(root, group, seed, oa_shift=0.0, hash_override=None, protocol_overr
     """A complete synthetic run directory whose metrics.json is consistent with its predictions."""
     cfg = RC.load_group_config(group)
     kind = RC.GROUPS[group]["kind"]
-    d = run_dir(cfg, seed, str(root))
+    d = RC.group_run_dir(cfg, seed, str(root))       # group-specific tree (Group B -> <root>/secondary_500ep/...)
     os.makedirs(d, exist_ok=True)
     K = int(cfg["dataset"]["num_classes"])
     rng = rng or np.random.default_rng(seed)
@@ -190,9 +190,12 @@ def test_configs_conform_to_approved_settings_and_hashes_distinct():
     hashes = []
     for name, g in RC.GROUPS.items():
         cfg = RC.load_group_config(name)
-        assert all(PF.get(cfg, k) == v for k, v in PF.APPROVED.items()), name
+        assert all(PF.get(cfg, k) == v for k, v in PF.approved_for(g["kind"]).items()), name
+        if g["kind"] != "secondary":                                   # Group A: the original approved settings
+            assert all(PF.get(cfg, k) == v for k, v in PF.APPROVED.items()), name
         assert cfg["experiment"]["protocol"] == RC.EXPECTED_PROTOCOL[g["kind"]]
         hashes.append(config_hash(cfg))
-    assert len(set(hashes)) == 4
-    subtrees = [os.path.dirname(run_dir(RC.load_group_config(n), 430, "R")) for n in RC.GROUPS]
-    assert len(set(subtrees)) == 4
+    assert len(set(hashes)) == len(RC.GROUPS) == 5
+    subtrees = [os.path.normpath(os.path.dirname(RC.group_run_dir(RC.load_group_config(n), 430, "R")))
+                for n in RC.GROUPS]
+    assert len(set(subtrees)) == 5

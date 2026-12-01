@@ -15,7 +15,8 @@ Checks (each recorded with its outcome):
                     non-finite batch losses only in epoch 1 (exactly one)
  6 aggregation      (when complete summaries exist) mean/std recomputed from predictions == the summary
  7 bitwise re-run   (--rerun group:seed ...) retrain into experiments/_verify/ and compare bit-for-bit
- 8 separation       clean summaries reference only fixed_split runs; the diagnostic only released_code_intended
+ 8 separation       clean, diagnostic and Group B summaries reference only their own output trees
+ 9 A/B cross-check  (Group B) epochs 1..E_A of each Group B log equal the Group A log of the same seed
 """
 import argparse
 import csv
@@ -25,7 +26,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from run_campaign import (ROOT, GROUPS, SEEDS, EXPECTED_PROTOCOL, EVAL_SETS, rel, read_manifest,  # noqa: E402
-                          load_group_config, independent_metrics, expected_eval_counts, now)
+                          load_group_config, independent_metrics, expected_eval_counts, now, group_run_dir,
+                          group_root)
 
 import numpy as np  # noqa: E402
 import scipy.io as sio  # noqa: E402
@@ -60,6 +62,23 @@ def read_log(d):
     return list(csv.DictReader(open(os.path.join(d, "train_log.csv"), encoding="utf-8")))
 
 
+def run_tree(rel_dir):
+    """Which output tree a (repository-relative) run directory belongs to."""
+    r = rel_dir.replace("\\", "/")
+    if "secondary_500ep/" in r:
+        return "secondary"
+    return "diagnostic" if "/released_code_intended/" in r else "clean"
+
+
+def ab_logs_consistent(log_a, log_b):
+    """Plan Sec. 13.4: Group B's first E_A epochs must reproduce the Group A log exactly (same data, seed and RNG
+    consumption; Group A's scheduler cannot fire before epoch 51 and Group A stops at or before then). The scheduler
+    counter column is excluded (Group B has no scheduler). Returns (consistent, E_A)."""
+    strip = lambda r: {k: v for k, v in r.items() if k != "scheduler_num_bad_epochs"}  # noqa: E731
+    ok = len(log_b) >= len(log_a) and all(strip(x) == strip(y) for x, y in zip(log_a, log_b[:len(log_a)]))
+    return ok, len(log_a)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--groups", nargs="*", default=list(GROUPS))
@@ -84,7 +103,7 @@ def main(argv=None):
         report["checks"].append({"check": check, "group": group, "seed": seed, "passed": bool(ok), "details": details})
         print(f"[{'PASS' if ok else 'FAIL'}] {check:12s} {group:18s} {seed if seed is not None else '':>4} {details}")
 
-    from training.experiment import run_dir
+    run_dir = group_run_dir
     for name in args.groups:
         g = GROUPS[name]
         cfg = load_group_config(name)
@@ -97,8 +116,8 @@ def main(argv=None):
         ok = present == seeds and not partials
         record("inventory", name, None, ok, f"completed {len(present)}/{len(seeds)}; partial dirs {partials or 'none'}")
         sets, test_sha = fixed_sets_from_masks(cfg)
-        rep_key = ("clean_fixed_split_protocol", cfg["dataset"]["name"]) if g["kind"] == "clean" else \
-            ("released_code_diagnostic", "trento")
+        rep_key = ("clean_fixed_split_protocol", cfg["dataset"]["name"]) if g["kind"] in ("clean", "secondary") \
+            else ("released_code_diagnostic", "trento")
         exp_sha = dataset_report[rep_key[0]][rep_key[1]]["mask_sha256"]["test"]
         record("mask_identity", name, None, test_sha == exp_sha,
                f"test-mask sha256 {test_sha[:16]} vs dataset report {exp_sha[:16]}")
@@ -145,11 +164,12 @@ def main(argv=None):
                         ds, ref, scope = sub, p["y_pred"][idx], f"sample {args.berlin_sample:,}"
                     else:
                         ref, scope = p["y_pred"], "full set"
+                    ck_file = "checkpoint.pt" if g["kind"] == "secondary" else "model_best.pt"   # Group B: final epoch
                     model = build_model(cfg["dataset"], cfg["model"]).cuda()
-                    load_checkpoint(model, os.path.join(d, "model_best.pt"), map_location="cuda")
+                    load_checkpoint(model, os.path.join(d, ck_file), map_location="cuda")
                     again = predict(model, ds, cfg["eval"]["batch_size"], "cuda")["y_pred"]
                     record("checkpoint", name, s, np.array_equal(again, ref),
-                           f"{set_name}: model_best.pt re-prediction identical ({scope})")
+                           f"{set_name}: {ck_file} re-prediction identical ({scope})")
                     del model; torch.cuda.empty_cache()
             # 5. training log
             log = read_log(d)
@@ -158,9 +178,13 @@ def main(argv=None):
             first_best = int(np.argmax(acc)) + 1
             lr_ok = all(float(r["lr"]) == 1e-4 for r in log)
             nf = [int(r["n_nonfinite_batch_losses"]) for r in log]
-            patience, max_ep = int(cfg["train"]["early_stop_patience"]), int(cfg["train"]["max_epochs"])
-            stop_ok = (t["stop_reason"] == "early_stop" and int(log[-1]["n_no_improve"]) == patience) or \
-                      (t["stop_reason"] == "max_epochs" and len(log) == max_ep)
+            patience, max_ep = cfg["train"]["early_stop_patience"], int(cfg["train"]["max_epochs"])
+            if g["kind"] == "secondary":   # Group B: exactly max_ep epochs, no early stop, no best-val checkpoint
+                stop_ok = (t["stop_reason"] == "max_epochs" and len(log) == max_ep and patience is None
+                           and not os.path.exists(os.path.join(d, "model_best.pt")))
+            else:
+                stop_ok = (t["stop_reason"] == "early_stop" and int(log[-1]["n_no_improve"]) == int(patience)) or \
+                          (t["stop_reason"] == "max_epochs" and len(log) == max_ep)
             ok = (t["best_epoch"] == first_best and t["epochs_run"] == len(log) and lr_ok and stop_ok
                   and nf[0] == 1 and sum(nf[1:]) == 0)
             record("training_log", name, s, ok, f"epochs {len(log)}, best {t['best_epoch']} (first argmax "
@@ -177,11 +201,21 @@ def main(argv=None):
                     ok &= abs(v.mean() - S["evaluation"][set_name][sk]["mean"]) <= 1e-9
                     ok &= abs(v.std(ddof=1) - S["evaluation"][set_name][sk]["std_ddof1"]) <= 1e-9
             record("aggregation", name, None, ok, "summary means/stds recomputed from predictions")
-            # 8. separation
-            seg = "/" + EXPECTED_PROTOCOL[g["kind"]] + "/"
-            other = "/" + EXPECTED_PROTOCOL["diagnostic" if g["kind"] == "clean" else "clean"] + "/"
-            record("separation", name, None, all(seg in r and other not in r for r in S["run_dirs"]),
-                   f"summary references only {seg.strip('/')} runs")
+            # 8. separation: a summary references only its own output tree (clean / diagnostic / Group B)
+            record("separation", name, None, all(run_tree(r) == g["kind"] for r in S["run_dirs"]),
+                   f"summary references only {g['kind']} runs")
+        # 9. Group A / Group B cross-check (plan Sec. 13.4): B's first E_A epochs == A's log for the same seed
+        if g["kind"] == "secondary":
+            cfg_a = load_group_config(g["group_a_counterpart"])
+            for s in present:
+                da, db = run_dir(cfg_a, s, root), run_dir(cfg, s, root)
+                if not os.path.isfile(os.path.join(da, "metrics.json")):
+                    record("ab_crosscheck", name, s, False, "Group A counterpart run missing")
+                    continue
+                same, n_a = ab_logs_consistent(read_log(da), read_log(db))
+                record("ab_crosscheck", name, s, same,
+                       f"Group B epochs 1-{n_a} {'identical to' if same else 'DIFFER FROM'} the Group A log "
+                       f"(all columns except the scheduler counter)")
         del bundle
     # 7. bitwise re-run
     for spec in args.rerun:
@@ -191,7 +225,7 @@ def main(argv=None):
         cfg = load_group_config(name)
         vroot = os.path.join(root, "_verify")
         b = build_datasets(cfg, log=lambda *a: None)
-        mv = run_experiment(cfg, b, s, root=vroot, log=lambda *a: None)
+        mv = run_experiment(cfg, b, s, root=group_root(cfg, vroot), log=lambda *a: None)
         d0, d1 = run_dir(cfg, s, root), run_dir(cfg, s, vroot)
         m0 = json.load(open(os.path.join(d0, "metrics.json"), encoding="utf-8"))
         same = m0["evaluation"] == mv["evaluation"] and m0["training"] == mv["training"] and \

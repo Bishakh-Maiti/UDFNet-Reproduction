@@ -25,7 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from run_campaign import (ROOT, GROUPS, SEEDS, EXPECTED_PROTOCOL, now, rel, read_manifest, write_manifest,  # noqa
-                          git_state, load_group_config)
+                          git_state, load_group_config, group_run_dir)
 
 APPROVED = {  # docs/PHASE4A_TRAINING_AUDIT.md / PHASE4C_EXECUTION_PLAN.md Sec. 2
     "train.optimizer": "adam", "train.lr": 1e-4, "train.weight_decay": 1e-5, "train.batch_size": 64,
@@ -36,6 +36,21 @@ APPROVED = {  # docs/PHASE4A_TRAINING_AUDIT.md / PHASE4C_EXECUTION_PLAN.md Sec. 
     "dataset.augmentation.copies": 3, "dataset.augmentation.noise_std": 0.02, "eval.batch_size": 200,
     "model.hidden_size": 128, "model.num_reslayer": 2, "model.bn_threshold": 0.02,
 }
+ABSENT = "<absent>"
+# Group A (clean and diagnostic): released scheduler and best-validation selection (key absent = released default)
+APPROVED_GROUP_A_EXTRA = {"train.lr_scheduler.type": "reduce_on_plateau", "train.checkpoint_selection": ABSENT}
+# Group B (plan Sec. 13): identical to Group A except these four settings
+APPROVED_GROUP_B_OVERRIDES = {"train.early_stop_patience": None, "train.lr_scheduler.type": "none",
+                              "train.checkpoint_selection": "final_epoch",
+                              "experiment.output_root": "experiments/secondary_500ep"}
+
+
+def approved_for(kind):
+    a = dict(APPROVED)
+    a.update(APPROVED_GROUP_B_OVERRIDES if kind == "secondary" else APPROVED_GROUP_A_EXTRA)
+    return a
+
+
 COMMITTED_DATASET_REPORT = "results/dataset_report.json"
 
 
@@ -50,6 +65,8 @@ def sha256(path):
 def get(cfg, dotted):
     node = cfg
     for k in dotted.split("."):
+        if not isinstance(node, dict) or k not in node:
+            return ABSENT
         node = node[k]
     return node
 
@@ -128,7 +145,7 @@ def main(argv=None):
     for name, g in GROUPS.items():
         cfg = load_group_config(name)
         hashes[name] = config_hash(cfg)
-        for k, v in APPROVED.items():
+        for k, v in approved_for(g["kind"]).items():
             if get(cfg, k) != v:
                 conf_problems.append(f"{name}: {k} = {get(cfg, k)} != approved {v}")
         if cfg["experiment"]["protocol"] != EXPECTED_PROTOCOL[g["kind"]]:
@@ -136,18 +153,18 @@ def main(argv=None):
         if list(cfg["experiment"]["seeds"]) != SEEDS:
             conf_problems.append(f"{name}: seeds {cfg['experiment']['seeds']}")
     old = read_manifest(root)
-    if old and old.get("config_hashes") and old["config_hashes"] != hashes:
-        conf_problems.append("config hashes differ from the hashes frozen by an earlier pre-flight")
+    for name, h in ((old or {}).get("config_hashes") or {}).items():
+        if hashes.get(name) != h:      # previously frozen groups must be unchanged; new groups are frozen now
+            conf_problems.append(f"{name}: config hash differs from the hash frozen by an earlier pre-flight")
     record("config_conformance_and_hashes", not conf_problems,
            "; ".join(conf_problems) or "all settings as approved; hashes " +
            ", ".join(f"{k}={v[:16]}" for k, v in hashes.items()))
 
     # 6. checkpoint isolation
-    from training.experiment import run_dir
     iso, subtrees = [], {}
     for name in GROUPS:
         cfg = load_group_config(name)
-        base = os.path.dirname(run_dir(cfg, SEEDS[0], root))
+        base = os.path.dirname(group_run_dir(cfg, SEEDS[0], root))
         subtrees[name] = base
         if os.path.isdir(base):
             for entry in sorted(os.listdir(base)):
@@ -165,15 +182,16 @@ def main(argv=None):
     paths = list(subtrees.values())
     if len(set(paths)) != len(paths):
         iso.append("two groups share an output subtree")
-    clean_paths = [subtrees[n] for n, g in GROUPS.items() if g["kind"] == "clean"]
-    diag_paths = [subtrees[n] for n, g in GROUPS.items() if g["kind"] == "diagnostic"]
-    if any(c.startswith(dp) or dp.startswith(c) for c in clean_paths for dp in diag_paths):
-        iso.append("clean and diagnostic subtrees overlap")
+    norm = {n: os.path.normcase(os.path.normpath(p)) + os.sep for n, p in subtrees.items()}
+    for a in GROUPS:
+        for b in GROUPS:
+            if a < b and (norm[a].startswith(norm[b]) or norm[b].startswith(norm[a])):
+                iso.append(f"output subtrees of {a} and {b} overlap")
     if any("_smoke" in p for p in paths):
         iso.append("a target subtree lies inside experiments/_smoke")
     record("checkpoint_isolation", not iso, "; ".join(iso) or
-           "target subtrees fresh or holding only completed frozen-hash runs; clean/diagnostic disjoint: " +
-           ", ".join(rel(p) for p in paths))
+           "target subtrees fresh or holding only completed frozen-hash runs; all group subtrees disjoint "
+           "(clean / diagnostic / Group B): " + ", ".join(rel(p) for p in paths))
 
     # 7. environment
     import torch

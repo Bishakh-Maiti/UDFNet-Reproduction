@@ -9,7 +9,9 @@ also refuses unless all ten seeds (430-439) are complete; with it, the summary i
 ``"complete": false`` (progress reports only, never final results).
 
 Statistics in paper units (OA %, AA %, Kappa x100, per-class %): mean, std (ddof=1, approved), std (ddof=0), min, max.
-Outputs: results/{trento,augsburg,berlin}_summary.json and results/trento_released_code_diagnostic_summary.json.
+Outputs: results/{trento,augsburg,berlin}_summary.json, results/trento_released_code_diagnostic_summary.json and
+(Group B, separate directory) results/secondary_500ep/trento_summary.json, which additionally reports the final-epoch
+training/validation values and confirms that every run completed exactly max_epochs.
 """
 import argparse
 import json
@@ -17,7 +19,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from run_campaign import ROOT, GROUPS, SEEDS, EXPECTED_PROTOCOL, EVAL_SETS, rel, read_manifest, load_group_config  # noqa
+from run_campaign import (ROOT, GROUPS, SEEDS, EXPECTED_PROTOCOL, EVAL_SETS, rel, read_manifest,  # noqa
+                          load_group_config, group_run_dir)
 
 import numpy as np  # noqa: E402
 
@@ -34,12 +37,11 @@ def stats(values):
 
 
 def collect(name, root, frozen_hash, allow_incomplete=False):
-    from training.experiment import run_dir
     g = GROUPS[name]
     cfg = load_group_config(name)
     runs, missing = [], []
     for s in SEEDS:
-        d = run_dir(cfg, s, root)
+        d = group_run_dir(cfg, s, root)
         mp = os.path.join(d, "metrics.json")
         if not os.path.isfile(mp):
             missing.append(s)
@@ -89,7 +91,25 @@ def summarise(name, root, frozen_hash, allow_incomplete=False):
         "train": stats([m["timing_seconds"]["train"] for _, _, m in runs]),
         "evaluation": stats([m["timing_seconds"]["evaluation"] for _, _, m in runs]),
         "note": "informational only; hardware differs from the paper's"}
+    if g["kind"] == "secondary":
+        # Group B: final-epoch model evaluated; report the final epoch's training/validation values from the logs
+        import csv
+        last = [list(csv.DictReader(open(os.path.join(d, "train_log.csv"), encoding="utf-8")))[-1] for _, d, _ in runs]
+        max_ep = int(cfg["train"]["max_epochs"])
+        out["training"]["evaluated_checkpoint"] = "final epoch (checkpoint.pt); no best-validation selection"
+        out["training"]["all_runs_completed_exactly_max_epochs"] = all(t["epochs_run"] == max_ep for t in tr)
+        out["training"]["max_epochs"] = max_ep
+        out["training"]["group_b_options"] = sorted({json.dumps(t.get("group_b_options"), sort_keys=True) for t in tr})
+        out["final_epoch_log"] = {k: stats([float(r[k]) for r in last]) for k in
+                                  ("train_loss_scaled_mean", "val_loss", "val_hsi_acc", "val_sar_acc",
+                                   "val_fused_acc", "lr")}
+        out["training"]["best_epoch_note"] = "best_epoch = epoch of maximum validation accuracy (informational only)"
     return out
+
+
+def summary_path(results_dir, name):
+    """Group summary path inside ``results_dir`` (``results/<x>`` in GROUPS -> ``<results_dir>/<x>``)."""
+    return os.path.join(results_dir, os.path.relpath(GROUPS[name]["summary"], "results"))
 
 
 def main(argv=None):
@@ -112,7 +132,7 @@ def main(argv=None):
             s = summarise(name, root, manifest["config_hashes"][name], args.allow_incomplete)
         except AggregationRefused as e:
             print(f"[refused] {e}"); rc = 1; continue
-        path = os.path.join(args.results_dir, os.path.basename(GROUPS[name]["summary"]))
+        path = summary_path(args.results_dir, name)
         if not s["complete"]:
             path = path.replace(".json", ".INCOMPLETE.json")
         os.makedirs(os.path.dirname(path), exist_ok=True)

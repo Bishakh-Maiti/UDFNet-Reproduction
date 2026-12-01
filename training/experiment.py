@@ -3,8 +3,9 @@
 Directory layout (git-ignored): ``<output_root>/<dataset>/<protocol>/seed_<n>/``
   config_resolved.yaml   resolved config, local file paths redacted
   train_log.csv          one row per epoch
-  checkpoint.pt          last epoch (overwritten every epoch, as released)
-  model_best.pt          best fused validation accuracy (as released)
+  checkpoint.pt          last epoch (overwritten every epoch, as released); the EVALUATED model in Group B
+  model_best.pt          best fused validation accuracy (as released); the evaluated model in Group A;
+                         not written in Group B (``train.checkpoint_selection: final_epoch``)
   predictions_<set>.npz  coords, y_true, fused / HSI-only / radar-only predictions per evaluation set
   metrics.json           written LAST, atomically: the run-completion marker
 
@@ -14,7 +15,8 @@ after ``metrics.json`` is written. A completed run whose stored config hash matc
 ``.stale-<k>``, never deleted) and the run restarts from scratch. The released lossy resume is not used.
 
 The trainer receives only the training and validation datasets; evaluation sets are used only after training, on the
-best checkpoint.
+best-validation checkpoint (Group A, default) or on the final-epoch checkpoint (Group B,
+``train.checkpoint_selection: final_epoch``; docs/PHASE4C_EXECUTION_PLAN.md Sec. 13).
 """
 import copy
 import hashlib
@@ -103,7 +105,12 @@ def run_experiment(cfg, bundle, seed, root=None, device="cuda", log=print):
                              partial)
     train_time = time.perf_counter() - t0
     model = out.model
-    load_checkpoint(model, os.path.join(partial, "model_best.pt"), map_location=device)
+    if tcfg.get("checkpoint_selection", "best_val") == "final_epoch":
+        ck = load_checkpoint(model, os.path.join(partial, "checkpoint.pt"), map_location=device)
+        if ck["epoch"] != out.result["epochs_run"] or os.path.exists(os.path.join(partial, "model_best.pt")):
+            raise RuntimeError("final-epoch evaluation: checkpoint.pt is not the last epoch, or model_best.pt exists")
+    else:
+        load_checkpoint(model, os.path.join(partial, "model_best.pt"), map_location=device)
     model.eval()
 
     evals, t1 = {}, time.perf_counter()

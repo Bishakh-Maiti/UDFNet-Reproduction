@@ -15,7 +15,25 @@ The original repository (`../UDFNet-Original`, read-only) is used only for read-
 | 2 | Architecture, parameter-count and equivalence verification | **done** |
 | 3 | Dataset pipelines (fixed splits, Trento split recovery, validation checks; `docs/PHASE3A_DATASET_SPEC.md`) | **done** |
 | 4 | Training and evaluation pipeline (`docs/PHASE4A_TRAINING_AUDIT.md`, `docs/PHASE4B_SMOKE_TEST_REPORT.md`) | **implemented** (4B; under review) |
-| 5 | Benchmark reproduction (10 seeds × 3 datasets) | **Trento done** (Group A clean + diagnostic: `results/trento_campaign_report.md`); Trento Group B not implemented; Augsburg / Berlin pending |
+| 5 | Benchmark reproduction (10 seeds × 3 datasets) | **Trento Group A done** (clean + diagnostic: `results/trento_campaign_report.md`); **Trento Group B implemented and tested, not yet run** (see below); Augsburg / Berlin pending |
+
+### Group B (secondary analysis, Trento only so far)
+
+Group B follows the paper's Algorithm 1 training length. It trains for exactly 500 epochs at a constant LR of 1e-4,
+with no LR scheduler, no early stopping and no best-validation checkpoint selection, and it evaluates the final-epoch
+model. Everything else is identical to Group A clean: data, fixed split, augmentation, model, losses, optimiser,
+gradient accumulation and seeds 430–439. Specification: `docs/PHASE4C_EXECUTION_PLAN.md` §13 (implementation status
+in §13.9).
+
+* Config: `configs/secondary/trento_500ep.yaml`. It inherits `configs/trento.yaml` and overrides only four keys:
+  `experiment.output_root`, `train.early_stop_patience: null`, `train.lr_scheduler.type: none` and
+  `train.checkpoint_selection: final_epoch`.
+* Outputs: `experiments/secondary_500ep/trento/fixed_split/seed_<n>/`. Summaries go to
+  `results/secondary_500ep/trento_summary.json` and `results/comparison_secondary_500ep.md`. They are never mixed
+  with Group A.
+* Group B is a secondary analysis. It never replaces, selects or adjusts the Group A headline results.
+* Launch, after a passed pre-flight: `python scripts/run_campaign.py --blocks trento_500ep`. **Always pass
+  `--blocks`.** Without it the runner executes every defined group, including Augsburg and Berlin.
 
 ## Setup
 
@@ -51,7 +69,7 @@ python main.py --config configs/trento.yaml --seeds 430-439
 ## Layout
 
 ```
-configs/    per-dataset YAML (+ trento_repo_protocol.yaml diagnostic)
+configs/    per-dataset YAML (+ trento_repo_protocol.yaml diagnostic; secondary/trento_500ep.yaml Group B)
 models/     fep.py · criss_cross_attention.py · calibration.py · classification_head.py · fusion.py · udfnet.py
 datasets/   preprocessing · augmentation (lazy, exact) · base (patch datasets) · trento/augsburg/berlin loaders ·
             trento_split (MFT coordinate recovery) · repo_protocol (Trento diagnostic) · validation · dataset_registry

@@ -17,8 +17,13 @@ def build_optimizer(model, tcfg):
 
 
 def build_scheduler(optimizer, tcfg):
+    """Released ReduceLROnPlateau (default, Group A), or ``None`` for ``type: none`` (Group B: constant LR,
+    docs/PHASE4C_EXECUTION_PLAN.md Sec. 13.3). Any other type is rejected."""
     s = tcfg["lr_scheduler"]
-    if s.get("type", "reduce_on_plateau") != "reduce_on_plateau":
-        raise ValueError("the released code uses ReduceLROnPlateau")
+    kind = s.get("type", "reduce_on_plateau")
+    if kind == "none":
+        return None
+    if kind != "reduce_on_plateau":
+        raise ValueError("the released code uses ReduceLROnPlateau (or 'none' for the Group B analysis)")
     return optim.lr_scheduler.ReduceLROnPlateau(optimizer, s["mode"], patience=int(s["patience"]),
                                                 factor=float(s["factor"]))

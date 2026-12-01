@@ -46,15 +46,20 @@ class EarlyStopState:
 
 def epoch_end_update(state, scheduler, tuning_metric, patience):
     """Released epoch-end logic (main.py lines 275-296): scheduler first, then strict-> improvement test.
-    Returns (is_improvement, stop)."""
-    scheduler.step(tuning_metric)
+    Returns (is_improvement, stop).
+
+    Group B options (docs/PHASE4C_EXECUTION_PLAN.md Sec. 13): ``scheduler=None`` -> no scheduler step (constant LR);
+    ``patience=None`` -> early stopping disabled (``stop`` is always False). The improvement counters are still
+    computed so that the logged history is identical to Group A's for the epochs both runs share."""
+    if scheduler is not None:
+        scheduler.step(tuning_metric)
     is_improvement = tuning_metric > state.best_metric
     if is_improvement:
         state.best_metric = tuning_metric
         state.n_no_improve = 0
     else:
         state.n_no_improve += 1
-    return is_improvement, state.n_no_improve >= patience
+    return is_improvement, (patience is not None and state.n_no_improve >= patience)
 
 
 def validate(model, loader, device):
@@ -95,9 +100,21 @@ class TrainOutput:
     record: dict = field(default_factory=dict)
 
 
+CHECKPOINT_SELECTIONS = ("best_val", "final_epoch")
+
+
 def train_loop(model, optimizer, scheduler, train_loader, val_loader, tcfg, device, run_dir, record=False):
+    """Released loop (Group A defaults). Group B options, all off by default:
+    ``early_stop_patience: null`` (no early stopping), ``scheduler=None`` (constant LR, from
+    ``lr_scheduler.type: none``) and ``checkpoint_selection: final_epoch`` (``model_best.pt`` is not written;
+    the final epoch's ``checkpoint.pt`` is the evaluated model). With the defaults the code path, outputs and the
+    keys of the returned result are exactly the released/Group A ones."""
     accum = int(tcfg["grad_accum_steps"])
-    patience = int(tcfg["early_stop_patience"])
+    patience = tcfg["early_stop_patience"]
+    patience = None if patience is None else int(patience)
+    selection = tcfg.get("checkpoint_selection", "best_val")
+    if selection not in CHECKPOINT_SELECTIONS:
+        raise ValueError(f"checkpoint_selection must be one of {CHECKPOINT_SELECTIONS}, got {selection!r}")
     max_epochs = int(tcfg["max_epochs"])
     rank_w = float(tcfg["rank_loss_weight"])
     l1 = tcfg.get("l1_sparsity", {}) or {}
@@ -143,9 +160,10 @@ def train_loop(model, optimizer, scheduler, train_loader, val_loader, tcfg, devi
         if is_improvement:
             best_epoch = i_epoch + 1
         save_checkpoint({"epoch": i_epoch + 1, "state_dict": model.state_dict(),
-                         "optimizer": optimizer.state_dict(), "scheduler": scheduler.state_dict(),
+                         "optimizer": optimizer.state_dict(),
+                         "scheduler": scheduler.state_dict() if scheduler is not None else None,
                          "n_no_improve": es.n_no_improve, "best_metric": float(es.best_metric)},
-                        is_improvement, run_dir)
+                        is_improvement if selection == "best_val" else False, run_dir)
         lr_now = optimizer.param_groups[0]["lr"]
         if lr_now != last_lr:
             lr_changes += 1
@@ -158,7 +176,7 @@ def train_loop(model, optimizer, scheduler, train_loader, val_loader, tcfg, devi
                "val_hsi_acc": float(metrics["hsi_acc"]), "val_sar_acc": float(metrics["sar_acc"]),
                "val_fused_acc": float(metrics["hsi_sar_acc"]), "lr": lr_now, "is_improvement": bool(is_improvement),
                "n_no_improve": es.n_no_improve, "best_metric": float(es.best_metric),
-               "scheduler_num_bad_epochs": int(scheduler.num_bad_epochs)}
+               "scheduler_num_bad_epochs": int(scheduler.num_bad_epochs) if scheduler is not None else ""}
         log_rows.append(row)
         _append_csv(os.path.join(run_dir, "train_log.csv"), row)
         if stop:
@@ -172,6 +190,11 @@ def train_loop(model, optimizer, scheduler, train_loader, val_loader, tcfg, devi
               "global_step": global_step,
               "n_nonfinite_batch_losses_total": int(sum(r["n_nonfinite_batch_losses"] for r in log_rows)),
               "epoch_log": log_rows}
+    if selection != "best_val" or scheduler is None or patience is None:      # Group B only: Group A keys unchanged
+        result["group_b_options"] = {"checkpoint_selection": selection,
+                                     "lr_scheduler": "none" if scheduler is None else "reduce_on_plateau",
+                                     "early_stopping": "disabled" if patience is None else patience,
+                                     "evaluated_epoch": len(log_rows) if selection == "final_epoch" else best_epoch}
     return result, rec
 
 

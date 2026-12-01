@@ -35,9 +35,13 @@ GROUPS = {   # approved execution order (plan Sec. 3)
                      "summary": "results/berlin_summary.json"},
     "trento_diagnostic": {"config": "configs/trento_repo_protocol.yaml", "kind": "diagnostic", "paper_table": None,
                           "summary": "results/trento_released_code_diagnostic_summary.json"},
+    # Group B (secondary, post-pilot; plan Sec. 13): clean split, 500 epochs, constant LR, final-epoch model.
+    "trento_500ep": {"config": "configs/secondary/trento_500ep.yaml", "kind": "secondary", "paper_table": "Table 8",
+                     "summary": "results/secondary_500ep/trento_summary.json", "group_a_counterpart": "trento_clean"},
 }
-EXPECTED_PROTOCOL = {"clean": "fixed_split", "diagnostic": "released_code_intended"}
-EVAL_SETS = {"clean": ["test"], "diagnostic": ["test_fixed", "eval_all_labelled"]}
+EXPECTED_PROTOCOL = {"clean": "fixed_split", "diagnostic": "released_code_intended", "secondary": "fixed_split"}
+EVAL_SETS = {"clean": ["test"], "diagnostic": ["test_fixed", "eval_all_labelled"], "secondary": ["test"]}
+GROUP_B_OPTIONS = {"checkpoint_selection": "final_epoch", "lr_scheduler": "none", "early_stopping": "disabled"}
 MANIFEST_NAME = "campaign_manifest.json"
 
 
@@ -53,6 +57,22 @@ def load_group_config(name):
 
 def output_root(cfg, root=None):
     return root or os.path.join(ROOT, cfg["experiment"]["output_root"])
+
+
+def group_root(cfg, root):
+    """The output root of a group inside a campaign root. A config's ``experiment.output_root`` is relative to the
+    repository's ``experiments`` directory ('experiments' -> the campaign root itself; Group B's
+    'experiments/secondary_500ep' -> <root>/secondary_500ep), so a group's runs never land in another group's tree,
+    also when the campaign root is a test directory."""
+    sub = os.path.relpath(cfg["experiment"]["output_root"].replace("\\", "/"), "experiments")
+    if sub.startswith(".."):
+        raise ValueError(f"output_root {cfg['experiment']['output_root']!r} must lie under experiments/")
+    return os.path.normpath(os.path.join(root, sub))
+
+
+def group_run_dir(cfg, seed, root):
+    from training.experiment import run_dir
+    return run_dir(cfg, seed, group_root(cfg, root))
 
 
 def rel(path):
@@ -140,7 +160,25 @@ def check_run(run_dir, cfg, frozen_hash, seed, kind):
         problems.append(f"non-finite batch losses = {t.get('n_nonfinite_batch_losses_total')} (expected exactly 1)")
     if t.get("stop_reason") not in ("early_stop", "max_epochs"):
         problems.append(f"stop_reason = {t.get('stop_reason')}")
-    for f in ("config_resolved.yaml", "train_log.csv", "checkpoint.pt", "model_best.pt"):
+    required = ["config_resolved.yaml", "train_log.csv", "checkpoint.pt"]
+    if kind == "secondary":
+        # Group B: exactly max_epochs, no early stop, constant LR, final-epoch model, no best-val checkpoint
+        max_ep = int(cfg["train"]["max_epochs"])
+        lr = float(cfg["train"]["lr"])
+        if t.get("epochs_run") != max_ep or t.get("stop_reason") != "max_epochs":
+            problems.append(f"Group B ran {t.get('epochs_run')} epochs ({t.get('stop_reason')}), expected exactly {max_ep}")
+        if t.get("initial_lr") != lr or t.get("final_lr") != lr:
+            problems.append(f"Group B LR not constant at {lr}: initial {t.get('initial_lr')}, final {t.get('final_lr')}")
+        opts = t.get("group_b_options", {})
+        if any(opts.get(k) != v for k, v in GROUP_B_OPTIONS.items()) or opts.get("evaluated_epoch") != max_ep:
+            problems.append(f"Group B options {opts} != {GROUP_B_OPTIONS} with evaluated_epoch {max_ep}")
+        if os.path.exists(os.path.join(run_dir, "model_best.pt")):
+            problems.append("Group B run contains model_best.pt (best-validation selection must not be used)")
+    else:
+        required.append("model_best.pt")
+        if "group_b_options" in t:
+            problems.append("Group A/diagnostic run carries Group B options")
+    for f in required:
         if not os.path.isfile(os.path.join(run_dir, f)):
             problems.append(f"missing artifact {f}")
     K = int(cfg["dataset"]["num_classes"])
@@ -189,9 +227,11 @@ class Halt(RuntimeError):
 
 def run_block(name, seeds, root, manifest, device):
     from datasets import build_datasets
-    from training.experiment import config_hash, run_dir, run_experiment
+    from training.experiment import config_hash, run_experiment
     g = GROUPS[name]
     cfg = load_group_config(name)
+    if name not in manifest.get("config_hashes", {}):
+        raise Halt(f"{name}: config hash not frozen by pre-flight -- run scripts/preflight.py")
     frozen = manifest["config_hashes"][name]
     if config_hash(cfg) != frozen:
         raise Halt(f"{name}: current config hash {config_hash(cfg)[:16]} != frozen {frozen[:16]}")
@@ -199,7 +239,7 @@ def run_block(name, seeds, root, manifest, device):
         raise Halt(f"{name}: protocol {cfg['experiment']['protocol']} is not {EXPECTED_PROTOCOL[g['kind']]}")
     todo = []
     for s in seeds:
-        d = run_dir(cfg, s, root)
+        d = group_run_dir(cfg, s, root)
         h = completed_hash(d)
         if h is not None and h != frozen:
             raise Halt(f"{rel(d)}: completed run with a different config hash -- refusing to overwrite")
@@ -209,9 +249,9 @@ def run_block(name, seeds, root, manifest, device):
     print(f"\n=== block {name}: seeds {seeds} | to run {todo} | skip completed {sorted(set(seeds) - set(todo))}")
     bundle = build_datasets(cfg) if todo else None
     for s in seeds:
-        d = run_dir(cfg, s, root)
+        d = group_run_dir(cfg, s, root)
         if s in todo:
-            m = run_experiment(cfg, bundle, s, root=root, device=device)
+            m = run_experiment(cfg, bundle, s, root=group_root(cfg, root), device=device)
         else:
             m = json.load(open(os.path.join(d, "metrics.json"), encoding="utf-8"))
             print(f"[skip] {rel(d)} (completed, matching hash)")

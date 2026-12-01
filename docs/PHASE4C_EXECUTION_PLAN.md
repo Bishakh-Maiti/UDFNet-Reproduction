@@ -2,9 +2,9 @@
 
 Status:
 * **Sections 1–12: approved 2026-11-30** (Group A: the pre-registered plan).
-* **Section 13, Group B:** the protocol is specified by the user's Trento campaign instruction (500 epochs, no early
-  stopping, final-epoch evaluation, scheduler disabled at constant LR 1e-4), but it is **not yet implemented** and has
-  not been run.
+* **Section 13, Group B:** the protocol is specified by the user's Trento campaign instruction: 500 epochs, no early
+  stopping, final-epoch evaluation, and the scheduler disabled at a constant LR of 1e-4. It is **implemented and
+  tested for Trento only, not yet run** (Section 13.9). Augsburg and Berlin Group B are not implemented.
 * **Executed (Trento only):**
   * pre-flight, twice, both passed;
   * Group A clean, 10 of 10 runs (seed 430 is the pilot, preserved);
@@ -290,7 +290,7 @@ would suspend the process; recovery would then restart that run from scratch.
 
 ---
 
-## 13. Post-pilot amendment: Group B secondary analysis (awaiting approval)
+## 13. Post-pilot amendment: Group B secondary analysis (decided for Trento; Trento implemented, not yet run)
 
 ### 13.1 Decision record
 
@@ -426,6 +426,46 @@ Group A's stopping point.
    activates the decay shown above).
 3. Approve the implementation in 13.5 and the order in 13.6.
 
+**Outcome (Trento):** the user's Trento campaign instruction settled decisions 1 and 2 for Trento. Group B is
+approved, with the scheduler disabled and a constant LR of 1e-4. The scope was then narrowed: **finish Trento Group B
+before starting Augsburg or Berlin.** Group B for Augsburg and Berlin is not yet decided or implemented.
+
+### 13.9 Implementation status (Trento)
+
+Implemented and tested; not yet run. Differences from the 13.5 plan are **scope only**:
+
+| 13.5 item | Implemented |
+|---|---|
+| `training/optimizer.py` | `lr_scheduler.type: none` → `build_scheduler` returns `None`. Any type other than `reduce_on_plateau` or `none` is rejected. |
+| `training/trainer.py` | `early_stop_patience: null` → no early stopping. With `scheduler=None` there is no scheduler step. With `checkpoint_selection: final_epoch`, `model_best.pt` is never written. The improvement counter is still computed and logged, and the scheduler-counter log column is empty. `group_b_options` is added to the training record **only** when a Group B option is active, so Group A's record keys are unchanged. |
+| `training/experiment.py` | With `final_epoch`, the run evaluates `checkpoint.pt`. It fails loudly if that checkpoint is not the last epoch or if `model_best.pt` exists. |
+| configs | **Only** `configs/secondary/trento_500ep.yaml`, which overrides exactly the four keys listed in 13.5. A test asserts that the flattened config differs from `configs/trento.yaml` in exactly those four keys. Augsburg/Berlin Group B configs are **not** created. |
+| campaign tools | One new group, `trento_500ep` (kind `secondary`), in `scripts/run_campaign.py`. Pre-flight keeps the four frozen Group A hashes and freezes **one** new hash. A previously frozen hash must be unchanged; a new group is frozen on first pre-flight. The runner refuses a group whose hash is not frozen. Group B halt conditions: exactly 500 epochs with `stop_reason == max_epochs`, constant LR, the Group B options recorded, and no `model_best.pt`. Group B summaries and comparison go in separate files. Validation evaluates `checkpoint.pt` and adds the 13.4 A/B cross-check (`ab_crosscheck`). |
+| tests | `tests/test_group_b.py`, plus updates to `tests/test_campaign_tools.py`. |
+
+**Launch command: `python scripts/run_campaign.py --blocks trento_500ep`.** The runner's default `--blocks` is
+*every* defined group, which would include Augsburg and Berlin clean, so the block must always be named explicitly.
+
+**Verified before commit (2026-12-01):**
+* All four Group A config hashes equal the frozen ones:
+  * Trento clean `39c27a76…`
+  * Augsburg clean `1da1feb0…`
+  * Berlin clean `fc9f7d1a…`
+  * Trento diagnostic `21b8266f…`
+* Group B config hash: `401705f2f86bd579…`.
+* `results/trento_summary.json`, `results/trento_released_code_diagnostic_summary.json` and `results/comparison.md`
+  regenerate **byte-identically** from the stored Group A predictions with the modified aggregation and comparison
+  code.
+* Full test suite: **187 passed, 0 failed, 0 skipped** (4 min 18 s). This includes:
+  * the Phase 4B bit-for-bit reference-loop equivalence tests, which use the default (Group A) path;
+  * a synthetic Group B run of exactly 500 epochs at constant LR, which writes no `model_best.pt` and whose
+    `checkpoint.pt` holds the epoch-500 weights;
+  * a check that Group B's first E_A epochs reproduce the Group A log and weights;
+  * final-epoch evaluation, separate output tree, restart/skip/never-overwrite, and tool checks.
+
+`results/trento_campaign_report.md` (Report C) states that Group B "does not exist yet". That record was correct when
+the Group A campaign ran. It is a generated Group A output and is deliberately left unchanged.
+
 ---
 
 ## 14. Trento campaign execution record (2026-11-30)
@@ -438,7 +478,7 @@ Group A's stopping point.
 | Pre-flight | passed 8/8: 167 tests, exact parameter counts, max \|Δ\| = 0 vs. original, dataset report byte-identical, frozen hashes unchanged, isolation, CUDA device |
 | Group A clean | 10/10 complete (9 new + pilot); all halt checks passed; wall clock 15 min 57 s for the 9 new runs (pilot: 1 min 40 s) |
 | Group A diagnostic | 10/10 complete; all halt checks passed; wall clock 24 min 42 s |
-| Group B | not run (not implemented) |
+| Group B | not run (not implemented at the time of this record; implemented afterwards for Trento, Section 13.9) |
 | Independent validation | `results/validation_report_trento.json`: **140/140 checks passed**: full-set checkpoint re-predictions; bitwise re-trains of clean 431 and diagnostic 430 |
 | Reports | `results/trento_summary.json`, `results/trento_released_code_diagnostic_summary.json`, `results/comparison.md`, `results/trento_campaign_report.md` (generator: `scripts/trento_campaign_report.py`) |
 

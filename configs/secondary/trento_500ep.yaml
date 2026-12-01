@@ -1,0 +1,16 @@
+# Group B (secondary, post-pilot analysis): Trento, paper Algorithm 1 training length.
+# docs/PHASE4C_EXECUTION_PLAN.md Sec. 13. Inherits EVERYTHING from the clean Trento config (data, split, augmentation,
+# aug_seed, model, losses, Adam 1e-4 / 1e-5, batch 64, grad accumulation x3, seeds) and overrides only:
+#   * output root          -> separate tree, never mixed with Group A
+#   * early stopping       -> disabled (exactly max_epochs = 500 epochs)
+#   * LR scheduler         -> none (constant LR 1e-4; mode/patience/factor inherited from the base are ignored)
+#   * checkpoint selection -> final epoch (no best-validation selection; model_best.pt is not written)
+base: ../trento.yaml
+
+experiment:
+  output_root: experiments/secondary_500ep
+
+train:
+  early_stop_patience: null
+  lr_scheduler: {type: none}
+  checkpoint_selection: final_epoch

@@ -25,7 +25,7 @@ PAPER_KEY = {"trento_clean": "trento", "augsburg_clean": "augsburg", "berlin_cle
 
 
 def load_summary(results_dir, name, allow_incomplete):
-    base = os.path.join(results_dir, os.path.basename(GROUPS[name]["summary"]))
+    base = os.path.join(results_dir, os.path.relpath(GROUPS[name]["summary"], "results"))
     for p in (base, base.replace(".json", ".INCOMPLETE.json") if allow_incomplete else None):
         if p and os.path.isfile(p):
             return json.load(open(p, encoding="utf-8"))
@@ -115,6 +115,60 @@ def main(argv=None):
     if not any_written and d is None:
         sys.exit("no summaries found (run scripts/aggregate_runs.py)")
     out = os.path.join(args.results_dir, "comparison.INCOMPLETE.md" if incomplete else "comparison.md")
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"written {os.path.relpath(out, ROOT)}")
+    write_secondary(args, published)
+
+
+SECONDARY_PAPER_KEY = {"trento_500ep": "trento"}
+
+
+def secondary_section(name, s, pub, a):
+    """Group B (secondary) vs. the paper, with the difference from Group A clean as an extra column."""
+    ev = s["evaluation"]["test"]
+    t = s["training"]
+    lines = [f"## {s['dataset'].capitalize()} — Group B: 500 epochs, final-epoch model, constant LR "
+             f"(secondary analysis) vs. paper {GROUPS[name]['paper_table']}", "",
+             f"Runs: {len(s['seeds'])}{'' if s['complete'] else ' — **INCOMPLETE**'}; all runs exactly "
+             f"{t['max_epochs']} epochs: {t['all_runs_completed_exactly_max_epochs']}; evaluated checkpoint: "
+             f"{t['evaluated_checkpoint']}; config hash `{s['config_hash'][:16]}`.", "",
+             "| Metric | Published (paper) | Group B (mean ± std, ddof=1) | Difference B − paper | Group A clean | "
+             "Difference B − A |", "|---|---|---|---|---|---|"]
+
+    def r(label, pm, ps, st, ast):
+        a_txt = "—" if ast is None else fmt(ast["mean"], ast["std_ddof1"])
+        d_a = "—" if ast is None else f"{st['mean'] - ast['mean']:+.2f}"
+        return f"| {label} | {fmt(pm, ps)} | {fmt(st['mean'], st['std_ddof1'])} | {st['mean'] - pm:+.2f} | {a_txt} | {d_a} |"
+    ae = a["evaluation"]["test"] if a else None
+    lines += [r("OA (%)", pub["OA"]["mean"], pub["OA"]["std"], ev["OA"], ae and ae["OA"]),
+              r("AA (%)", pub["AA"]["mean"], pub["AA"]["std"], ev["AA"], ae and ae["AA"]),
+              r("Kappa (×100)", pub["Kappa"]["mean"], pub["Kappa"]["std"], ev["Kappa_x100"], ae and ae["Kappa_x100"])]
+    for k, (cname, pv) in enumerate(zip(s["class_names"], pub["per_class"])):
+        lines.append(r(f"{k + 1}. {cname} (%)", pv, None, ev["per_class"][k], ae and ae["per_class"][k]))
+    return lines + [""]
+
+
+def write_secondary(args, published):
+    """Group B is reported in its OWN file, never in comparison.md (plan Sec. 13.2)."""
+    lines, incomplete, found = ["# UDFNet reproduction: Group B secondary analysis (500 epochs, final-epoch model)", "",
+                                "Secondary, post-pilot analysis (docs/PHASE4C_EXECUTION_PLAN.md Sec. 13). It is not "
+                                "the headline result and never replaces or adjusts Group A. No reproduced/not-reproduced "
+                                "verdict is computed.", ""], False, False
+    for name, g in GROUPS.items():
+        if g["kind"] != "secondary":
+            continue
+        s = load_summary(args.results_dir, name, args.allow_incomplete)
+        if s is None:
+            continue
+        found = True
+        incomplete |= not s["complete"]
+        a = load_summary(args.results_dir, g["group_a_counterpart"], args.allow_incomplete)
+        lines += secondary_section(name, s, published[SECONDARY_PAPER_KEY[name]], a)
+    if not found:
+        return
+    out = os.path.join(args.results_dir, "comparison_secondary_500ep.INCOMPLETE.md" if incomplete
+                       else "comparison_secondary_500ep.md")
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
     print(f"written {os.path.relpath(out, ROOT)}")
